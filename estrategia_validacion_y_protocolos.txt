@@ -1,0 +1,55 @@
+ESTRATEGIA DE VALIDACION, PRUEBAS EN TIERRA Y PROTOCOLOS DE SIMULACION
+Proyecto: Trinity / Mision Meteorum (Vehiculo T-03)
+Documento de Referencia: Resultados de simulacion cruzada, validacion de hardware y protocolos estaticos propuestos.
+
+===============================================================================
+1. JUSTIFICACION Y ESTRATEGIA GENERAL DE VALIDACION
+===============================================================================
+Debido a la suspension temporal de pruebas fisicas de banco dictaminada por protocolos de seguridad institucional, la fase de validacion del vehiculo T-03 se ha estructurado bajo un enfoque hibrido. La metodologia adoptada sustituye los ensayos destructivos y vuelos de prueba por Simulacion de Seis Grados de Libertad (6-DOF) para la validacion aerodinamica, Pruebas de Superficie para la avionica, y el diseño de Protocolos Teoricos para los mecanismos de separacion pirotecnica, cumpliendo asi con el rigor analitico requerido para la evaluacion del diseño.
+
+===============================================================================
+2. VALIDACION COMPUTACIONAL DEL ALGORITMO DE CONTROL (SIMULACION 6-DOF)
+===============================================================================
+Para corroborar la viabilidad de la logica de estabilizacion activa antes de un vuelo real, se desarrollo un entorno de simulacion propio denominado "trinity-6dof-simulator". 
+
+Esta herramienta computacional integro todos los modelos matematicos desarrollados a lo largo del proyecto: matrices aerodinamicas, curvas de empuje de motores, variacion del centro de gravedad por consumo de propelente y el modelado masico. El simulador ejecuto el algoritmo PID sobre estos datos, generando como salida el archivo "ResultadosSimulacionTelemetria_trinity-6dof-simulator.csv".
+
+Resultados obtenidos de la simulacion:
+* La matriz de datos confirma que el vehiculo es capaz de corregir perturbaciones iniciales mediante las ganancias PID establecidas.
+* Se validan los limites teoricos de deflexion (actuacion canard) frente a las variables de velocidad y presion dinamica.
+* Aunque el modelo numerico no reemplaza las incertidumbres del entorno real, demuestra matematicamente que el hardware y el algoritmo seleccionado poseen la autoridad suficiente para estabilizar la segunda etapa inestable.
+
+===============================================================================
+3. PRUEBAS DE SUPERFICIE Y SUBSISTEMAS AVIONICOS (CARONTE V1)
+===============================================================================
+A pesar de la falta de pruebas en vuelo, la computadora principal Caronte V1 fue sometida a pruebas de superficie y ensayos de componentes aislados, logrando validar con exito las siguientes funciones criticas:
+
+* Enlace de Telemetria: El modulo de transmision LoRa establecio comunicacion continua y estable con la estacion terrena, decodificando los paquetes de datos sin perdida de informacion.
+* Canales Pirotecnicos: La logica de disparo detono cerillos electricos de prueba (e-matches) de forma instantanea tras recibir el comando de activacion de la Maquina de Estados, verificando el correcto dimensionamiento de los MOSFETs de potencia.
+* Control de Actuadores: Se conectaron los servomotores al controlador PWM, confirmando un mapeo angular correcto y una velocidad de respuesta coherente con las exigencias del bucle PID.
+* Fusion de Sensores y Navegacion: Las lecturas de altitud barometrica de la placa se contrastaron con equipos GPS externos comerciales en tierra, arrojando resultados congruentes y validando los filtros de software.
+
+===============================================================================
+4. VALIDACION DEL SISTEMA DE VISION ARTIFICIAL
+===============================================================================
+El Sistema de Tracking y Locking con YOLO (SGPC) fue validado exitosamente en entornos de procesamiento local (PC). Utilizando archivos de video pregrabados con alta dinamica de movimiento, el algoritmo demostro:
+* Capacidad ininterrumpida de mantener el "Lock" sobre los objetivos aereos.
+* Congruencia en la proyeccion de coordenadas de seguimiento (tracking).
+* Alta resiliencia ante la oclusion parcial o perdida momentanea de la linea de vista, logrando predecir la trayectoria (mediante el Filtro de Kalman) y reenganchar al objetivo de manera automatica.
+
+===============================================================================
+5. PROTOCOLO TEORICO DE PRUEBA ESTATICA: HOT-STAGING Y SECUENCIADOR 555
+===============================================================================
+Para la validacion del sistema de separacion por gases de escape (Hot-Staging) y la PCB de temporizadores 555 (circuito Off-Delay / On-Delay), se estructuro el siguiente protocolo de prueba estatica para futura ejecucion:
+
+Arquitectura del Banco de Pruebas:
+* El ensayo empleara un banco horizontal conformado por rieles de perfiles estructurales de aluminio.
+* Ambos motores (primera y segunda etapa) se acoplaran a carros lineales sobre los rieles, restringiendo su movimiento a un solo grado de libertad (eje longitudinal).
+* El motor de la segunda etapa se fijara en contacto directo contra una celda de carga (para medir la curva de empuje).
+* El motor de la primera etapa se posicionara libremente detras de este, simulando el acoplamiento por friccion del cople inter-etapas.
+
+Secuencia de Validacion del Protocolo:
+1. La computadora del banco de pruebas enviara la señal inicial (Trigger) a la PCB de temporizadores 555 alojada en la primera etapa.
+2. La PCB detona instantaneamente el motor de la segunda etapa.
+3. Se evalua mecanicamente la separacion: la expansion de los gases de escape del segundo motor debera empujar el motor de la primera etapa hacia atras a lo largo de los rieles de aluminio, venciendo la friccion de acoplamiento.
+4. Se verifica electronicamente la recuperacion: se monitorea con osciloscopio o multimetro la salida de la PCB 555 para confirmar que, exactamente 10 segundos despues del pulso inicial (tras la separacion fisica simulada), el circuito envia la señal en ALTO hacia la carga pirotecnica del paracaidas.

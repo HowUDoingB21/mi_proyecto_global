@@ -1,0 +1,74 @@
+===============================================================================
+REPORTE DE MANUFACTURA Y OPTIMIZACION DE MATERIALES COMPUESTOS - LINER INTERNO
+Proyecto: Trinity / Misión Meteorum (Vehículo T-03)
+Documento de Referencia: Proceso de infusión por vacío (VARTM) para aislamiento interno.
+===============================================================================
+
+===============================================================================
+1. PROPOSITO ESTRUCTURAL Y DE DISENO DEL LINER
+===============================================================================
+El motor de combustible sólido del vehículo T-03 utiliza un forro estructural interno o "liner" compuesto de fibra de carbono y resina epóxica. El propósito de este componente es doble:
+
+- Aislamiento Térmico: Proteger las paredes internas del tubo de aluminio de la cámara de combustión contra las extremas temperaturas generadas durante los 4.00 segundos de quemado del propelente sólido, evitando la degradación de las propiedades mecánicas del metal o un fallo catastrófico (KATO).
+- Interfaz Adhesiva Permanente: A diferencia de los componentes externos, el liner no debe desmoldarse; está diseñado para adherirse mecánicamente de forma permanente al diámetro interno del tubo de aluminio, actuando como una barrera monolítica que impide el paso de gases calientes (gas bypass). Por esta razón, se omite estrictamente la aplicación de ceras o agentes desmoldantes en el proceso.
+
+===============================================================================
+2. PREPARACION SUPERFICIAL DEL SUSTRATO METALICO
+===============================================================================
+Para asegurar una adhesión química y mecánica óptima entre la resina epóxica y el aluminio, se ejecuta un estricto protocolo de preparación:
+
+- Higienización Detallada: Se realiza una limpieza mecánica y química exhaustiva del interior del tubo de aluminio.
+- Eliminación de Contaminantes: Se remueve cualquier residuo de virutas de aluminio, aceites de mecanizado, óxido superficial o suciedad suspendida. Cualquier imperfección remanente alteraría las tolerancias del diámetro interno y generaría puntos de concentración de esfuerzo o vacíos de adherencia del material compuesto.
+
+===============================================================================
+3. ARQUITECTURA DEL LAMINADO Y DISPOSICION DE CAPAS (LAYUP)
+===============================================================================
+El laminado interno se compone de una sola capa optimizada de fibra de carbono biaxial, dimensionada para cubrir con exactitud la superficie cilíndrica interna.
+
+- Corte Geométrico: Se realiza un corte rectangular plano de la tela de fibra de carbono cuyas dimensiones corresponden a la longitud axial del tubo y al perímetro interno del diámetro cilíndrico.
+- Fijación Temporal: Se aplica una cantidad controlada de pegamento en aerosol de baja interferencia química sobre la cara posterior de la fibra. Esto permite posicionar y adherir la tela firmemente contra la pared interna del tubo de aluminio, asegurando una cobertura homogénea del 100% de la superficie interna y evitando arrugas o desprendimientos antes de aplicar el vacío.
+
+===============================================================================
+4. CONSUMIBLES DE VACIO Y CONDUCTOS DE DISTRIBUCION (TUBIL)
+===============================================================================
+Para asegurar que la resina fluya de manera uniforme a lo largo de la cavidad tubular interna, se dispone una cadena concéntrica de consumibles de vacío de idénticas dimensiones rectangulares al corte de fibra:
+
+- Peel Ply (Tejido de Desmoldeo/Sangrador): Se coloca inmediatamente sobre la fibra de carbono. Actúa como una interfaz porosa que retiene el exceso de resina y permite retirar los consumibles subsecuentes una vez concluido el curado.
+- Malla de Distribución de Flujo Rápido (Malla Verde): Se posiciona sobre el Peel Ply. Su función es crear un canal de baja resistencia hidrodinámica para que la resina fluya rápidamente y cubra toda la longitud del cilindro de forma homogénea.
+- Conductos en Espiral (Tubil): Se integran tubos de distribución helicoidales cortados a la longitud total de la cámara. Se posicionan paralelamente a una distancia crítica reducida entre sí. Esta proximidad optimiza el gradiente de presión, permitiendo que la resina viaje rápidamente a través de la sección transversal sin demandar un esfuerzo excesivo o sobrecalentamiento en la bomba de vacío.
+- Líneas de Entrada y Salida: Se conecta una manguera hermética en un extremo del tubo sellado dirigida hacia la bomba de vacío (línea de succión), mientras que en el extremo opuesto se instala una manguera libre sumergida en el contenedor de resina (línea de alimentación).
+
+===============================================================================
+5. LOGICA MATEMATICA DEL CALCULO DE FLUIDOS (RESINA EPOXICA)
+===============================================================================
+El cálculo de la masa de la matriz polimérica (resina + catalizador) se realiza mediante un modelo de optimización de masa que busca una relación estequiométrica ideal de 1:1 respecto al peso de la fibra de carbono, adicionando un factor de seguridad por desperdicio en consumibles.
+
+Ecuación de balance de masa:
+M_fluido = ( M_fibra * Ratio_diseño ) * ( 1 + Factor_pérdida )
+
+Parámetros reales implementados:
+- Masa de la fibra de carbono (M_fibra): ~100 g.
+- Relación de diseño (Ratio_diseño): 1.0 (Relación 1:1 en peso).
+- Factor de pérdida por hardware (Factor_pérdida): 0.15 (15% asignado a la resina atrapada en mangueras y malla).
+
+Resolución numérica del sistema:
+M_fluido = (100 g * 1.0) * (1 + 0.15) = 115 g de mezcla total.
+
+Para cumplir con este requisito dinámico, se preparan 100 g de resina epóxica base combinados con 15 g de catalizador (endurecedor). Esta proporción satisface simultáneamente el balance de masa de la fibra útil y el excedente fluido necesario para compensar la impedancia de las líneas de infusión.
+
+===============================================================================
+6. DINAMICA DE INFUSION POR VACIO (VARTM) Y COMPACTACION
+===============================================================================
+Una vez instalados los consumibles, se procede con la ejecución de la infusión asistida por vacío (VARTM):
+
+- Configuración de la Bolsa de Vacío (Embolsado): Se introduce un saco o membrana elastomérica cilíndrica internamente que encapsula el conjunto de fibra de carbono, Peel Ply y malla verde, sellando herméticamente los extremos del tubo de aluminio.
+- Prueba de Vacío y Verificación: Se sella la manguera de entrada de resina y se enciende la bomba de vacío. Se realiza un protocolo de verificación visual y barométrica para asegurar la ausencia total de fugas de aire. La presión negativa obliga a la bolsa a expandirse radialmente hacia afuera, compactando firmemente las capas de fibra contra la pared del tubo de aluminio.
+- Inyección Controlada: Una vez garantizado el vacío completo, se abre lentamente la manguera de alimentación. La diferencia de presión atmosférica succiona la resina de forma progresiva y lenta hacia el interior del tubo. Este flujo controlado mantiene el vacío constante y evita la formación de microburbujas o vacíos atrapados (voids) en el tejido.
+- Ciclo de Curado Sostenido: Una vez que el frente de resina satura por completo la malla de distribución y llega a la línea de succión, se sella herméticamente la manguera de entrada. La bomba de vacío se mantiene encendida de forma ininterrumpida por un periodo mínimo de 12 horas para asegurar la reticulación completa del polímero bajo presión de compactación constante.
+
+===============================================================================
+7. ETAPA FINAL DE DESMOLDEO DE CONSUMIBLES
+===============================================================================
+Transcurrido el tiempo de curado y confirmada la solidificación de la matriz epóxica, se desconecta la bomba de vacío y se retiran los extremos sellados. 
+
+Se procede a traccionar y extraer la bolsa de vacío, la malla de distribución verde y el Peel Ply poroso. Debido a las propiedades del Peel Ply, este se separa limpiamente de la capa compuesta, dejando el liner de fibra de carbono perfectamente curado, consolidado geométricamente y adherido de forma monolítica al interior del tubo de aluminio del motor T-03.

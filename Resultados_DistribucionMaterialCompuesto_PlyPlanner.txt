@@ -1,0 +1,65 @@
+════════════════════════════════════════════════════════════════════
+  CALCULADORA DE MATERIALES — COHETE
+════════════════════════════════════════════════════════════════════
+  Overlap        : 0.03 m
+  Relación resina: 1.0 g/g
+  Gajos/capa     : 6
+
+  NOTA: n por proveedor ya incluye optimización global.
+  Los sobrantes de un componente cubren otros del mismo rollo.
+
+════════════════════════════════════════════════════════════════════
+  COMPONENTES
+════════════════════════════════════════════════════════════════════
+
+  [Cilindro]  Fuselage 1
+    Área geom.  : 0.361283 m²
+    Engorde     : 3 cajas de 0.3913×1.0300 m  →  masa usada 291.47 g
+    Estética    : 1 cajas de 0.3913×1.0300 m  →  masa usada 97.16 g
+    Masa total  : 388.63 g
+    Resina      : 388.63 g
+
+  [Cilindro]  Fuselage2
+    Área geom.  : 0.484119 m²
+    Engorde     : 3 cajas de 0.3913×1.3700 m  →  masa usada 390.57 g
+    Estética    : 1 cajas de 0.3913×1.3700 m  →  masa usada 130.19 g
+    Masa total  : 520.76 g
+    Resina      : 520.76 g
+
+  [Aleta]  Aletas
+    Área geom.  : 0.077440 m²
+    Engorde     : 4 cajas de 0.1630×0.2920 m  →  masa usada 20.83 g
+    Estética    : 4 cajas de 0.1630×0.2920 m  →  masa usada 20.83 g
+    Masa total  : 41.65 g
+    Resina      : 41.65 g
+
+════════════════════════════════════════════════════════════════════
+  COMPRA POR PROVEEDOR
+════════════════════════════════════════════════════════════════════
+
+  Bi-Axial (Fibras Kaisen)  (engorde)
+  Rollo  : 1.000 m × 4 m
+  Área   : 4.0000 m²
+  Masa   : 1075.68 g
+  Piezas :
+      3 cajas  [0.3913×1.0300 m]  ← Fuselage 1
+      3 cajas  [0.3913×1.3700 m]  ← Fuselage2
+      4 cajas  [0.1630×0.2920 m]  ← Aletas
+
+  3K Twill  (estetica)
+  Rollo  : 1.200 m × 2 m
+  Área   : 2.4000 m²
+  Masa   : 645.41 g
+  Piezas :
+      1 cajas  [0.3913×1.0300 m]  ← Fuselage 1
+      1 cajas  [0.3913×1.3700 m]  ← Fuselage2
+      4 cajas  [0.1630×0.2920 m]  ← Aletas
+
+════════════════════════════════════════════════════════════════════
+  TOTALES
+════════════════════════════════════════════════════════════════════
+  Área geométrica total  : 0.9228 m²
+  Masa fibra usada       : 951.03 g
+  Resina total           : 951.03 g
+  Área rollo comprada    : 6.4000 m²
+  Masa rollo comprada    : 1721.09 g

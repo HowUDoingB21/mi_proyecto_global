@@ -1,0 +1,57 @@
+ARQUITECTURA DE SOFTWARE Y NUCLEOS MATEMATICOS - PLYPLANNER
+Proyecto: Trinity / Herramientas de Desarrollo
+Documento de Referencia: Mapa de software para optimizacion de corte (Nesting), manufactura y distribucion de materiales compuestos.
+
+===============================================================================
+1. ENTORNO DE DESARROLLO Y PROPOSITO DEL SOFTWARE
+===============================================================================
+PlyPlanner es una herramienta informatica con interfaz grafica orientada a la logistica de manufactura aeroespacial. Su funcion principal es calcular el consumo masico (fibra de carbono y resina epoxica) y optimizar el corte de material (nesting) a partir de rollos comerciales con dimensiones fijas para minimizar el desperdicio.
+
+* Lenguaje y Framework GUI: Python 3 con libreria estándar Tkinter y submodulos (ttk).
+* Estructura de Datos: JSON local para el almacenamiento persistente de proveedores, precios, densidades y configuraciones del cohete.
+* Flujo de Operacion: tab_componentes.py (Manejo de entradas) -> geometria.py (Calculo analitico y nesting) -> tab_resultados.py (Exportacion numerica y facturacion).
+
+===============================================================================
+2. MODELOS MATEMATICOS DE GEOMETRIA (DIRECTRICES PARA TESIS)
+===============================================================================
+ATENCION CLAUDE: El modulo "geometria.py" contiene ecuaciones analiticas cerradas que deben transcribirse al formato LaTeX en el Capitulo III para demostrar como el software obtiene las areas de aplicacion de laminado antes del nesting.
+
+2.1. Conos y Ojivas de Transicion (cone_info)
+El algoritmo diferencia tres perfiles. Se requiere explicar la ecuacion desarrollada para la "Ojiva Tangente" que utiliza el software cuando la altura (h) es mayor o igual al radio (r):
+* Radio de curvatura (rho): (r^2 + h^2) / (2 * r)
+* Area Superficial (A): 2 * pi * (rho^2 * arcsin(h / rho) - rho * h)
+* Longitud del arco: rho * arcsin(h / rho)
+
+2.2. Aletas Trapezoidales (fin_info)
+* Area base: Evaluada mediante la regla de los trapecios A = (Raiz + Punta) * Envergadura / 2.
+* Dimensiones perimetrales: El software agrega un factor matematico de espesor (thickness) en ambas dimensiones (cuerda y envergadura) para dimensionar correctamente las fundas o recubrimientos (layup) de los nucleos de impresion 3D.
+
+2.3. Estructura Cilindrica (cylinder_info)
+Area de revolucion clasica (pi * Diametro * Longitud) con agregados para solapes estructurales (overlap).
+
+===============================================================================
+3. LOGICA DE EMPAREJAMIENTO DE PATRONES (NESTING DE 1ER NIVEL)
+===============================================================================
+-> Funcion objetivo: get_pieces() en geometria.py
+Antes de empaquetar, el software reduce la geometria del cohete a cajas contenedoras bidimensionales (Bounding Boxes) aplicando estrategias de emparajamiento geometrico:
+* Aletas: Aprovechando su forma trapezoidal asimetrica, el software empareja dos aletas invirtiendolas 180 grados, rellenando el vacio generado por el angulo de flechado (sweep angle). Esto resulta en 2 piezas utiles por cada rectangulo computacional.
+* Gajos de Cono (Cone Gores): Dado que los recubrimientos conicos se dividen en multiples porciones (gajos), el algoritmo acomoda dos gajos "punta con punta" dentro de la misma caja de corte computacional, dividiendo a la mitad el numero real de cajas requeridas.
+
+===============================================================================
+4. ALGORITMO DE OPTIMIZACION GLOBAL (SKYLINE PACKING / MAXRECTS)
+===============================================================================
+-> Funcion objetivo: maxrects_pack() y _skyline_run() en geometria.py
+Este es el nucleo de investigacion de operaciones del software. Claude debe detallar este algoritmo heuristico de distribucion:
+* Logica: El programa recibe un rollo de tela con un ancho fijo comercial y busca la longitud lineal (n) minima necesaria para cortar todas las cajas contenedoras.
+* Metodo Heuristico: Ejecuta un algoritmo de "Skyline Packing". A medida que acomoda rectangulos, evalua "pisos" o huecos disponibles (skylines) probando rotaciones de 90 grados para cada pieza (orientacion de hilos de fibra).
+* Validacion por Fuerza Bruta (Estrategias): El sistema evalua simultaneamente 4 ordenamientos de la lista de piezas para garantizar el minimo desperdicio absoluto:
+  1. Por area descendente.
+  2. Por longitud de su lado mas largo descendente.
+  3. Por longitud de su lado mas corto descendente.
+  4. Por longitud de su lado mas corto ascendente.
+* El algoritmo retorna el arreglo que requiera la menor metraje del rollo.
+
+===============================================================================
+5. CALCULO DE CONSUMIBLES EXTRAS (RESINA)
+===============================================================================
+Una vez obtenidas las piezas exactas y evaluada su area total y densidad superficial (g/m^2), el modulo aplica una multiplicacion por un parametro global "resin_ratio" (relacion resina/fibra, ej. 1:1) para predecir matematicamente los gramos de epoxy necesarios, permitiendo al usuario presupuestar con exactitud ambos componentes.

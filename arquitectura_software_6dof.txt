@@ -1,0 +1,73 @@
+ARQUITECTURA DE SOFTWARE Y NUCLEOS MATEMATICOS - TRINITY 6-DOF SIMULATOR
+Proyecto: Trinity / Herramientas de Desarrollo
+Documento de Referencia: Mapa del simulador de seis grados de libertad para la prediccion de trayectorias y validacion de actitud.
+
+===============================================================================
+1. ENTORNO DE DESARROLLO Y PROPOSITO DEL SISTEMA
+===============================================================================
+El Trinity 6-DOF Simulator es un entorno de simulacion numerica y computacional desarrollado en Python. Su objetivo principal es modelar la trayectoria tridimensional completa del cohete T-03 (Meteorum), integrando de forma acoplada la mecanica de vuelo orbital/suborbital, las fuerzas de propulsion de estado solido, el arrastre aerodinamico variante y las correcciones de lazo cerrado calculadas por los algoritmos avionicos de la Caronte V1.
+
+* Lenguaje Base: Python 3.
+* Librerias Cientificas: Numpy (Calculo matricial y algebra lineal), Scipy (Integradores numericos de ecuaciones diferenciales ordinarias, ej. Runge-Kutta de orden variable), y Matplotlib/PyQt para la interfaz grafica y despliegue de telemetria visual.
+* Arquitectura: Modular, separando estrictamente las ecuaciones de la fisica (core/), el bucle de integracion temporal (simulation/) y el firmware clonado (control/).
+
+===============================================================================
+2. NUCLEO DE FISICA Y CINEMATICA TRASLACIONAL Y ROTACIONAL (core/physics.py)
+===============================================================================
+ATENCION CLAUDE: Este es el motor matematico central de la simulacion. Para el Capitulo III y IV de la tesina, DEBES extraer las ecuaciones diferenciales en tiempo continuo expresadas en el codigo y transcribirlas en notacion formal de mecanica racional (LaTeX):
+
+2.1. Cinemática y Dinámica de Traslación (3 Grados de Libertad)
+* Estado de Posicion (r) y Velocidad (v) en el Sistema de Referencia Inercial (NED o ECI):
+  - Derivada de la posicion: dr/dt = v
+  - Derivada de la velocidad: dv/dt = (F_propulsion + F_aerodinamica) / m + g
+* Claude debe extraer como el codigo transforma el vector de fuerzas del sistema de referencia del cuerpo (Body Frame) al sistema inercial usando la matriz de rotacion derivada de los cuaterniones.
+
+2.2. Cinemática y Dinámica de Rotación (3 Grados de Libertad)
+* Representacion de Actitud mediante Cuaterniones (q = [qw, qx, qy, qz]):
+  Evita la alucinacion de singularidades por bloqueo de cardan (Gimbal Lock). El codigo implementa la ecuacion diferencial cinemática de la actitud:
+  - dq/dt = 0.5 * q o omega
+  Donde 'o' representa el producto de cuaterniones y 'omega' es el vector de velocidad angular en el sistema del cuerpo [p, q, r].
+* Ecuaciones de Euler para Dinámica de Rotación:
+  Deducción del torque neto y aceleración angular:
+  - d_omega/dt = I^-1 * ( Tau_neto - omega x (I * omega) )
+  Donde 'I' es el tensor de inercia instantaneo y 'Tau_neto' es el vector de momentos (aerodinamicos + control activo canard).
+
+===============================================================================
+3. MODELADO DE ATMOSFERA Y AERODINAMICA (core/atmosphere.py y aerodynamics.py)
+===============================================================================
+Este modulo calcula las fuerzas externas no propulsivas que actuan sobre las superficies de fibra de carbono del cohete.
+
+3.1. Modelo Atmosferico ISA (core/atmosphere.py)
+* Ecuaciones implementedas: Implementacion de la Atmosfera Estandar Internacional (ISA) dividida por capas altimetricas.
+* Ecuaciones de salida a extraer: Variacion de la Temperatura (T) con el gradiente termico, la Presion (P) usando la ley barometrica y la Densidad del aire (rho) mediante la ecuacion de estado de los gases ideales: rho = P / (R * T). Estas variables afectan directamente la velocidad del sonido (Numero de Mach) y la presion dinamica (q_dyn = 0.5 * rho * V^2).
+
+3.2. Fuerzas y Momentos Aerodinamicos (core/aerodynamics.py)
+* Angulo de Ataque (alpha) y Resbalamiento (beta): Claude debe documentar las formulas trigonometricas que usa el simulador para proyectar las velocidades locales del cohete y determinar alpha y beta:
+  - alpha = arctan2(v_z, v_x)
+  - beta = arcsin(v_y / V_total)
+* Evaluacion de Fuerzas: Muestra como se multiplican los coeficientes (CL, CD) interpolados desde las tablas generadas por AeroSim Analyzer por la presion dinamica y el area de referencia:
+  - Lift = q_dyn * Sref * CL(alpha, Mach)
+  - Drag = q_dyn * Sref * CD(alpha, Mach)
+
+===============================================================================
+4. MODELADO MASICO DINAMICO (core/mass_model.py)
+===============================================================================
+Un cohete experimental es un sistema de masa variable. Claude debe explicar matematicamente como el software actualiza las propiedades inerciales en cada paso de integracion (dt) debido al consumo del propelente solido:
+
+* Masa Total Inversa: m(t) = m_seco + m_propelente(t). El consumo es proporcional al empuje (Thrust) dividido por el Impulso Especifico (Isp) y la gravedad.
+* Centro de Gravedad Dinamico (CG): Desplazamiento lineal del CG a lo largo del eje X (longitudinal) a medida que el grano de propelente se quema.
+* Tensor de Inercia Variable (I_xx, I_yy, I_zz): Aplicacion del Teorema de los Ejes Paralelos (Teorema de Steiner) en tiempo de ejecucion para recalcular los momentos de inercia de los componentes del motor respecto al CG global movil.
+
+===============================================================================
+5. CLONACION DEL LAZO DE CONTROL (control/pid.py, ekf9.py, fsm.py)
+===============================================================================
+Para que la simulacion sea representativa (Hardware/Software in the loop conceptual), la carpeta control/ contiene gemelos digitales escritos en Python del firmware real de la Caronte V1.
+
+* control/fsm.py: Monitorea el vector de estado inercial simulado (`alt_agl`, `speed`) para disparar secuencialmente los eventos de separacion ("hot-staging" a los 10 segundos) y despliegue pirotecnico.
+* control/pid.py: Toma los errores angulares generados por la fisica sintetica, aplica la ley de control PID discreta y calcula los angulos de deflexion de los servos, inyectando de vuelta estas deflexiones al modulo `aerodynamics.py`. Esto cierra el lazo logico de control activo permitiendo verificar la estabilidad con 0.178 calibres.
+
+===============================================================================
+6. VALIDACION DE DATOS Y CORRESPONDENCIA DE ARCHIVOS
+===============================================================================
+* Archivo de Resultados: ResultadosSimulacionTelemetria_trinity-6dof-simulator.csv
+* Claude debe utilizar este mapa para justificar que la telemetria exportada (columnas como `roll_deg`, `pitch_deg`, `vz`, `q_dyn`) no es aleatoria, sino el resultado riguroso de integrar numéricamente las ecuaciones de Euler y Navier-Stokes parametrizadas a traves de este software propio.

@@ -1,0 +1,127 @@
+INFORME TECNICO: SISTEMA DE TRACKING Y LOCKING CON YOLO PARA AERONAVES (SGPC)
+Proyecto: Trinity / Modulo Complementario de Vision Artificial
+Documento de Referencia: Arquitectura del software de deteccion, seguimiento y prediccion de trayectorias.
+
+===============================================================================
+1. FUNDAMENTOS DE VISION ARTIFICIAL Y PROPÓSITO DEL SUBSISTEMA
+===============================================================================
+El Sistema de Tracking y Locking con YOLO para Aeronaves (SGPC) es un desarrollo de vision artificial disenado para interceptar, identificar y realizar un seguimiento continuo de vectores aereos (especificamente aeronaves tipo caza/jet) en tiempo real. Este sistema funciona convirtiendo un flujo bidimensional de pixeles provenientes de un sensor optico (camara) en datos vectoriales de error numerico, utiles para comandar actuadores de precision (servos y mecanismos gimbal de apuntamiento).
+
+El procesamiento de vision se fundamenta en la interaccion de tres procesos cinematicos:
+* Reconocimiento: Identificacion automatica de elementos geometricos coherentes con aeronaves dentro de cada cuadro (frame) de video.
+* Reconstruccion: Estimacion bidimensional de posiciones, tendencias de movimiento y orientacion relativa en el espacio de la camara.
+* Reorganizacion: Interpretacion matematica de la posicion del objetivo con respecto al origen de coordenadas opticas (centro del sensor), transformando la matriz visual en una senal de error para lazo cerrado.
+
+Flujo General del Pipeline Algoritmico:
+1. Captura de video digital en tiempo real desde camara (cv2.VideoCapture) o archivo pregrabado.
+2. Preprocesamiento y acondicionamiento de resolucion de cada cuadro (frame).
+3. Inferencia y deteccion de objetos mediante red neuronal profunda convolucional (YOLO).
+4. Seleccion y enganche (Locking) manual del objetivo (locked_id) mediante interrupcion por evento de clic del usuario.
+5. Seguimiento automatico continuo basado en persistencia temporal (ByteTrack).
+6. Predicion de la trayectoria cinematica en periodos de perdida optica mediante Filtro de Kalman.
+7. Computo del vector de error relativo al centro geometrico del cuadro de visualizacion.
+8. Salida de datos numericos para el control activo del gimbal de servos.
+
+===============================================================================
+2. ARQUITECTURA DETECTORA: CONGIGURACIÓN YOLOv8
+===============================================================================
+El nucleo detector se basa en la arquitectura YOLO (You Only Look Once), seleccionando la version YOLOv8 por su balance de velocidad extrema y capacidad de inferencia en una sola pasada. Para cumplir con las estrictas restricciones de tiempo real y baja latencia necesarias en el tracking de alta velocidad, se implemento especificamente la version YOLOv8n (Nano).
+
+La arquitectura divide su operacion interna en tres modulos fundamentales:
+* Backbone: Red neuronal convolucional encargada de la extraccion primitiva de caracteristicas (bordes, formas, texturas y patrones geometricos del jet).
+* Neck: Modulo de conexion que combina caracteristicas extraidas a diferentes escalas espaciales, garantizando precision tanto en objetivos lejanos (pocos pixeles) como cercanos.
+* Head: Etapa de salida encargada de computar las predicciones finales (anclas de regresion) de forma simultanea: Clase del objeto, coordenadas del bounding box y nivel de confianza probabilistica.
+
+2.1. Definicion del Bounding Box y Clase
+Las detecciones confirmadas devuelven un vector estructurado de datos normalizados correspondiente al rectangulo contenedor (Bounding Box):
+* Coordenada X del centro (x_center)
+* Coordenada Y del centro (y_center)
+* Ancho de la caja (width)
+* Alto de la caja (height)
+* Nivel de confianza (Confidence Score entre 0.0 y 1.0)
+* Clase asignada: fighter_jet (Clase unica ID: 0)
+
+===============================================================================
+3. PIPELINE DE DATOS Y ENTRENAMIENTO DEL MODELO
+===============================================================================
+3.1. Construccion y Estructura del Dataset
+El dataset especializado fue desarrollado desde cero extrayendo frames de video con variaciones controladas de angulos de aproximacion, distancias focales, condiciones de iluminacion de fondo (cielo, nubes, terreno) y siluetas de aeronaves. 
+La extraccion sistematica se programo en Python mediante OpenCV usando una condicion de muestreo discreto:
+if frame_id % save_every == 0:
+    cv2.imwrite(filename, frame)
+
+El dataset se dividio y estructuro rigidamente en directorios bajo el estandar YOLO requerido para su lectura automatica por el archivo data.yaml:
+Dataset/
+├── images/
+│   ├── train/ (Imagenes de entrenamiento)
+│   └── val/   (Imagenes de validacion)
+├── labels/
+│   ├── train/ (Archivos .txt con el formato: class_id x_center y_center width height)
+│   └── val/   (Archivos .txt correspondientes)
+└── data.yaml  (Archivo de configuracion de rutas y nombres de clases)
+
+3.2. Estrategia de Fine-Tuning e Hiperparametros
+Para optimizar las curvas de aprendizaje y evitar el costo computacional de un entrenamiento desde cero, se aplico Transfer Learning (Fine-Tuning) sobre los pesos base de 'yolov8n.pt'. Los entrenamientos iterativos subsecuentes utilizaron el archivo de mejores pesos guardado ('best.pt') para refinar el modelo de forma incremental.
+
+La ejecucion del entrenamiento en Python se calibro bajo los siguientes hiperparametros:
+model.train(
+    data="Dataset/data.yaml",
+    epochs=10,
+    imgsz=640,
+    batch=8,
+    workers=4
+)
+* epochs = 10 (Iteraciones completas sobre el dataset para evitar sobreajuste/overfitting).
+* imgsz = 640 (Resolucion de red adaptada para balancear la precision geometrica y los frames por segundo [FPS]).
+* batch = 8 (Cantidad de imagenes en memoria por lote de retropropagacion).
+* workers = 4 (Subprocesos paralelos en CPU dedicados a la carga y transformacion de datos).
+
+===============================================================================
+4. OPTIMIZACIÓN DE LATENCIA Y LOGICA DE SEGUIMIENTO PERSISTENTE
+===============================================================================
+La latencia total del lazo de vision comprende el tiempo transcurrido desde la captura del hardware, la inferencia de la red, la asignacion de tracking y la generacion de coordenadas de salida. Para minimizar este retardo y asegurar un tracking estable en escenarios reales de alta velocidad, se implemento una estrategia multifase:
+
+4.1. Algoritmo de Tracking Persistente (ByteTrack)
+En lugar de re-identificar los objetos en cada frame de manera aislada (lo que causaria parpadeo o perdida del objetivo ante variaciones bruscas), el codigo integra ByteTrack. Este algoritmo asigna un ID de tracking unico y persistente a cada aeronave entre cuadros sucesivos, analizando las matrices de similitud y la IoU (Intersection over Union) de los bounding boxes. Cuando el usuario hace clic en pantalla, el sistema captura este identificador en la variable global 'locked_id', ignorando cualquier otra aeronave detectada en la escena.
+
+4.2. Algoritmo de Prediccion Cinemática (Filtro de Kalman)
+Ante oclusiones temporales (cuando la aeronave pasa detrás de nubes, estructuras, sufre perdida parcial por bordes de pantalla o caidas repentinas en la confianza de la deteccion de YOLO), el sistema conmuta a un Filtro de Kalman.
+El filtro opera modelando cinematicamente el estado dinamico del objetivo mediante un vector de estado de cuatro dimensiones:
+Estado = [x, y, velocidad_x, velocidad_y]
+
+El Filtro de Kalman ejecuta continuamente dos fases:
+* Prediccion: Calcula la posicion teorica futura basandose en la velocidad y direccion previas registradas.
+* Correccion: En el momento en que YOLO vuelve a registrar una deteccion valida con suficiente nivel de confianza, el filtro absorbe las nuevas coordenadas reales, ajusta su matriz de covarianza de error y actualiza el vector de estado, evitando saltos bruscos en el tracking y manteniendo el enganche (Lock) de forma ininterrumpida.
+
+===============================================================================
+5. LOGICA DE EXTRACCION DE COORDENADAS RELATIVAS Y SEÑAL DE ERROR
+===============================================================================
+Una vez que el objetivo con el 'locked_id' es confirmado por el rastreador (ya sea por inferencia directa o por la estimacion del Filtro de Kalman), el codigo calcula su centro geometrico cartesiano (cx, cy) en pixeles:
+cx = (x1 + x2) // 2
+cy = (y1 + y2) // 2
+
+Posteriormente, el sistema computa el vector de error (error_x, error_y) en pixeles respecto al centro optico nominal del sensor de la camara (screen_cx, screen_cy):
+error_x = cx - screen_cx
+error_y = cy - screen_cy
+
+Significado Fisico e Interpretacion de los Errores de Control:
+* Error X Positivo (+): El objetivo se encuentra desplazado a la derecha del centro de la pantalla (Se requiere accion en Azimut hacia la derecha).
+* Error X Negativo (-): El objetivo se encuentra desplazado a la izquierda del centro de la pantalla (Se requiere accion en Azimut hacia la izquierda).
+* Error Y Positivo (+): El objetivo se encuentra por debajo del centro de la pantalla (Se requiere accion en Elevacion hacia abajo).
+* Error Y Negativo (-): El objetivo se encuentra por encima del centro de la pantalla (Se requiere accion en Elevacion hacia arriba).
+
+Este par de valores numericos discretos representa el error del sistema (e) que se inyectara en los controladores PID que comandan los servomotores del gimbal del sistema de seguimiento en tierra o abordo.
+
+===============================================================================
+6. VALIDACIÓN EN ENTORNO SIMULADO Y ARCHIVOS DE ANEXO
+===============================================================================
+Debido a las restricciones operativas, la validacion estructural del SGPC se realizo analizando videos pregrabados de alta velocidad que simulaban perfiles de vuelo de jets en combate y maniobras cerradas. Las metricas evaluadas satisfactoriamente fueron: la capacidad de deteccion ante cambios drasticos de escala, la estabilidad del tracking en giros de alta tasa angular, la resiliencia del Filtro de Kalman ante oclusiones completas de corta duracion, y la velocidad de recuperacion automatica del Lock una vez que el objetivo reingresa al campo de vision (FOV).
+
+Componentes de Codigo y Archivos Disponibles en el Espacio de Trabajo:
+* SGPC - Camara.py: Codigo principal del sistema adaptado para la captura y ejecucion directa desde un sensor optico en vivo.
+* SGPC - Simulacion Video.py: Script optimizado para pruebas de laboratorio utilizando archivos de video almacenados en disco.
+* train.py: Script automatizado empleado para el proceso de Fine-Tuning y guardado de pesos de YOLO.
+* Frames_EXP.py: Herramienta de automatizacion para la extraccion de frames de video para el dataset.
+* labels.py: Script auxiliar para el procesamiento de etiquetas en formato YOLO.
+
+[NOTA DE CONTEXTO PARA CLAUDE/TESINA]: Este documento de vision artificial representa un capitulo tecnologico crucial para el Marco Metodologico e Ingenieria de Detalle de la tesis. Demuestra la capacidad del grupo de desarrollo de diversificar soluciones de tracking de vectores aereos combinando tecnicas avanzadas de redes neuronales convolucionales en tiempo real (YOLOv8n) con estimaciones cinematicas clasicas (Filtro de Kalman y ByteTrack) para generar bucles de control de lazo cerrado estables y predecibles.

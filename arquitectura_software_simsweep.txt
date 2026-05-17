@@ -1,0 +1,55 @@
+ARQUITECTURA DE SOFTWARE E INTEGRACION API - SIMSWEEP (AEROSIM PARAMETRIC SWEEP)
+Proyecto: Trinity / Herramientas de Desarrollo
+Documento de Referencia: Mapa de software para la automatizacion de barridos parametricos CFD en la nube.
+
+===============================================================================
+1. ENTORNO DE DESARROLLO E INTEGRACION CLOUD
+===============================================================================
+SimSweep es una aplicacion de escritorio que actua como un cliente intermedio para automatizar la creacion, ejecucion y recoleccion de datos de simulaciones de Dinamica de Fluidos Computacional (CFD) alojadas en la nube.
+
+* Lenguaje y Framework GUI: Python 3 con PyQt6 (arquitectura de interfaces asincronas mediante QThread).
+* API y Comunicacion: SimScale Python SDK (REST API sobre HTTPS).
+* Proposito: Eliminar el error humano y la latencia de configuracion manual al simular multiples variantes de Velocidad (Mach), Angulo de Ataque (AoA) y Densidad del aire (rho) para la extraccion de perfiles aerodinamicos.
+* Archivos Principales: simscale_sweep_gui.py (GUI y orquestacion) e inspect_sim.py (Herramienta CLI de diagnostico y recuperacion).
+
+===============================================================================
+2. LOGICA MATEMATICA DE PARAMETRIZACION VECTORIAL
+===============================================================================
+ATENCION CLAUDE: En el Capitulo III, al describir la automatizacion del CFD, debes explicar matematicamente como el software altera las condiciones de frontera (Boundary Conditions) de la simulacion base sin modificar la geometria 3D.
+
+-> Funcion objetivo: compute_velocity_vector() y make_velocity_bc()
+En lugar de rotar el modelo 3D del cohete para simular diferentes angulos de ataque (lo cual requeriria re-mallar todo el dominio, consumiendo creditos y horas de computo), el software rota el vector de velocidad del flujo de entrada (Velocity Inlet).
+
+Dada una Velocidad de magnitud (V) y un Angulo de Ataque (alpha) en grados:
+1. Se convierte el angulo a radianes: rad = alpha * pi / 180
+2. Se descompone la velocidad tridimensionalmente segun el eje de flujo principal (flow_axis) y el eje de sustentacion (lift_axis) seleccionados por el usuario.
+   Ejemplo (Si el flujo entra por Z y la aleta sube en Y):
+   - Velocidad Axial (V_flow) = V * cos(alpha)
+   - Velocidad Transversal (V_lift) = V * sin(alpha)
+3. El SDK inyecta este nuevo vector tridimensional directamente en el nodo de configuracion JSON de SimScale (DimensionalVectorFunctionSpeed).
+
+Adicionalmente, la funcion set_material_density() busca recursivamente el material del dominio de fluidos y sobreescribe su valor de densidad para simular diferentes altitudes atmosfericas.
+
+===============================================================================
+3. ESTRUCTURA DE IDENTIFICADORES EN SIMSCALE (DIRECTRIZ ESTRICTA)
+===============================================================================
+[NOTA CRITICA DE INGENIERIA PARA LA TESINA]: 
+El software requiere que el usuario introduzca los identificadores del proyecto para clonar la configuracion. En el manual de usuario o explicacion de operacion dentro del marco metodologico DEBE aclararse estrictamente lo siguiente sobre las direcciones web de la plataforma:
+
+* Project ID: Se obtiene de la configuracion de la plataforma.
+* Simulation ID (Sim ID): Es la cadena alfanumerica que se encuentra en la URL de SimScale inmediatamente despues del parametro "pid=".
+* Run ID: Es el identificador de la ejecucion especifica y se encuentra en la URL despues de la palabra "spec:".
+
+Son parametros distintos en la base de datos de SimScale y no deben confundirse, ya que el Sim ID clona el setup, mientras que el Run ID es el que contiene los resultados (fuerzas) a extraer.
+
+===============================================================================
+4. EXTRACCION DE RESULTADOS Y AUTOMATIZACION DE BARRIDO
+===============================================================================
+-> Clase SweepWorker (Manejo Asincrono)
+El flujo del programa genera un "árbol" de variantes (Variante = Velocidad_X + AoA_Y + Densidad_Z).
+Por cada variante:
+1. Clona el "Spec Base" usando sapi.get_simulation() y genera una nueva configuracion (create_sim_variant).
+2. Lanza la simulacion en los servidores de SimScale.
+3. El sistema entra en modo "Polling" pasivo, consultando periodicamente el estado de la corrida.
+4. Al converger (status = FINISHED), la funcion fetch_force_results() descarga el archivo CSV de las fuerzas aerodinamicas.
+5. El codigo extrae la ULTIMA fila del CSV (estado estacionario convergido) de las columnas 'total_force' o la suma de presiones y fuerzas viscosas, retornando la Fuerza de Sustentacion (Lift) y Arrastre (Drag) directas para luego ser post-procesadas por AeroSim Analyzer.

@@ -1,0 +1,65 @@
+ARQUITECTURA DE FIRMWARE, LOGICA DE CONTROL Y NUCLEOS MATEMATICOS - CARONTE V1
+Proyecto: Trinity / Mision Meteorum (Vehiculo T-03)
+Documento de Referencia: Mapa de software y directrices para la extraccion de ecuaciones matematicas para el RPI.
+
+===============================================================================
+1. HARDWARE BASE Y ENTORNO DE DESARROLLO
+===============================================================================
+El sistema Caronte V1 esta desarrollado bajo el framework de C++ (estructura modular).
+* Punto de entrada principal: Caronte_V1.ino
+* Suite de Sensores Primarios (Navegacion): 
+  - ICM45686: Unidad de Medida Inercial (IMU) primaria de 6 ejes de alta precision.
+  - ADXL375: Acelerometro de 3 ejes para medicion de impactos y alta G (fase de boost).
+  - MS5611: Barometro de alta resolucion para estimacion de altitud.
+  - NEO6M: Modulo GPS para recuperacion y telemetria.
+* Perifericos de Salida: Transceptor LoRa (Telemetria), Actuadores PWM (ServoController), Buzzer y activadores de potencia (RunCam / Pirotecnia).
+
+===============================================================================
+2. MAQUINA DE ESTADOS FINITOS DEL VUELO (FSM)
+===============================================================================
+Archivo objetivo: FlightFSM.cpp / FlightFSM.h
+
+El control de mision se rige por un autómata finito determinista. Claude debe analizar este archivo para documentar las condiciones booleanas o umbrales numericos que detonan el cambio de fase:
+* Estados principales: Espera en rampa (Idle/Pad), Ascenso propulsado (Boost), Vuelo inercial acoplado (Coast 1), Separacion (Hot-Staging), Vuelo inercial guiado (Coast 2), y Recuperacion (Descent).
+* Directriz para la Tesina: Se requiere explicar la logica de transicion (ej. que aceleracion "G" se requiere para detectar el despegue, o que derivada de presion marca el apogeo).
+
+===============================================================================
+3. NUCLEOS MATEMATICOS (DIRECTRICES PARA DESARROLLO DE ECUACIONES EN EL RPI)
+===============================================================================
+ATENCION CLAUDE: Los siguientes modulos contienen el nucleo matematico y algoritmico de la tesis. Para redactar el Marco Metodologico e Ingenieria de Detalle, DEBES abrir estos archivos, analizar el codigo C++ linea por linea y convertir la logica discreta en ecuaciones matematicas formales (formato LaTeX) para el documento final.
+
+3.1. Estimacion de Orientacion Espacial (Filtro de Kalman Extendido)
+-> Archivo objetivo: EKF9.cpp / EKF9.h
+* Relevancia: Es el "cerebro" de la navegacion. Transforma los datos crudos del ICM45686 en una orientacion deterministica usando cuaterniones para evitar el bloqueo del cardan (gimbal lock).
+* Extraccion Matematica Requerida:
+  - Documentar el Vector de Estado y el modelo de cinematica en cuaterniones.
+  - Extraer las ecuaciones de Prediccion (Actualizacion de estado con giroscopio).
+  - Extraer las ecuaciones de Correccion (Matrices Jacobianas, Covarianza y ganancia de Kalman al incorporar la lectura del acelerometro).
+
+3.2. Estimacion de Altitud y Velocidad Vertical (Sensor Fusion)
+-> Archivos objetivos: Estimator.cpp, GPS_INS.cpp
+* Relevancia: Algoritmo para determinar la altura AGL (Above Ground Level) y la velocidad vertical (Vz) real aislando el ruido acustico transonico del MS5611.
+* Extraccion Matematica Requerida:
+  - Mostrar matematicamente como se fusiona la ecuacion hipsometrica del barometro con la integracion numerica (Doble integracion de Z-Accel de la IMU).
+  - Incluir el modelo del filtro (Filtro Complementario o Kalman de 1D) utilizado para limpiar la lectura.
+
+3.3. Algoritmo de Control Activo Canard (Lazo PID)
+-> Archivo objetivo: PIDController.cpp / PIDController.h
+* Relevancia: Ley de control que estabiliza el cohete durante la segunda etapa a pesar de su margen estatico marginal de 0.178 calibres.
+* Extraccion Matematica Requerida:
+  - Extraer la ecuacion en diferencias discretas implementada en el codigo (Calculo del termino Proporcional, Integral y Derivativo).
+  - Detallar matematicamente la politica de "Anti-Windup" aplicada al acumulador integral para evitar la saturacion de los servos de 25 kg.cm.
+  - Documentar si el termino derivativo incluye un filtro pasa-bajos para mitigar el ruido de alta frecuencia del giroscopio.
+
+3.4. Tablas de Atenuacion Aerodinamica
+-> Archivo objetivo: aero_table.h
+* Relevancia: Adapta las ganancias del PID o los limites de deflexion mecanica de acuerdo con la velocidad calculada, evitando la destruccion de las aletas a velocidad cercana a Mach 1.
+* Extraccion Matematica Requerida: 
+  - Explicar la interpolacion lineal o la funcion matematica de escalado implementada para leer la matriz o lookup table en funcion de la velocidad actual.
+
+===============================================================================
+4. POLITICAS DE SEGURIDAD (FAIL-SAFE) Y CALIBRACION
+===============================================================================
+-> Archivos objetivos: IMU_Calibration.cpp, y validaciones en FlightFSM.cpp
+* Claude debe analizar como se extraen los offsets (bias) del giroscopio y acelerometro durante la inicializacion en rampa.
+* Describir en la tesina el mecanismo de aborto de software: e.g. ¿Que funcion bloquea la salida hacia el pin de Pirotecnia/Separacion si EKF9 reporta una inclinacion insegura antes del T+ 10s?

@@ -1,0 +1,479 @@
+================================================================================
+MARCO NORMATIVO - CAPITULO I: REGULACION DEL ESPACIO AEREO Y LANZAMIENTO
+================================================================================
+
+Para ejecutar operaciones de cohetería experimental en territorio mexicano, el 
+análisis legal y operativo debe fundamentarse en la soberanía del Estado sobre 
+su espacio aéreo y en los mecanismos de segregación temporal para garantizar 
+la seguridad de la aviación civil.
+
+--------------------------------------------------------------------------------
+1. FUNDAMENTO CONSTITUCIONAL Y LEGISLACION PRIMARIA
+--------------------------------------------------------------------------------
+
+La base jurídica que rige el espacio aéreo mexicano establece que cualquier 
+objeto que abandone la superficie terrestre y penetre en la atmósfera está 
+sujeto a las leyes federales de la Unión.
+
+* Constitucion Politica de los Estados Unidos Mexicanos (Articulos 27 y 42):
+  Establecen que el espacio aéreo situado sobre el territorio nacional es 
+  propiedad de la Nación y constituye una vía general de comunicación, 
+  declarando la jurisdicción exclusiva de la federación.
+
+* Ley de Aviacion Civil (LAC) y su Reglamento:
+  - Articulo 1: Declara la ley de orden público y objeto de regulación de la 
+    explotación, uso o aprovechamiento del espacio aéreo nacional respecto a 
+    la navegación civil.
+  - Articulo 3: Ratifica la jurisdicción federal sobre cualquier actividad 
+    aeronáutica o de uso del espacio aéreo.
+  - Articulo 6 y 6 Bis: Otorgan facultades a la Secretaría de Infraestructura, 
+    Comunicaciones y Transportes (SICT), a través de la Agencia Federal de 
+    Aviación Civil (AFAC), para vigilar la seguridad operacional y emitir las 
+    disposiciones técnico-administrativas pertinentes encaminadas a mitigar 
+    riesgos de colisión, lesiones o daños a terceros en superficie.
+
+--------------------------------------------------------------------------------
+2. CLASIFICACION DEL ESPACIO AEREO Y AFECTACION POR EL VECTOR T-03
+--------------------------------------------------------------------------------
+
+El Meteorum (T-03) cuenta con un apogeo nominal proyectado de 3 km (9,842 ft AGL
+/ Above Ground Level). Dependiendo de la elevación sobre el nivel del mar del 
+sitio de lanzamiento (MSL), el vector operará dentro de las siguientes regiones 
+de tránsito de acuerdo con la clasificación de la OACI adoptada en México:
+
+* Espacio Aereo Clase G (No Controlado): Desde la superficie hasta altitudes de 
+  transición locales (típicamente por debajo de los 1,500 ft o 2,500 ft AGL en 
+  zonas rurales). Aquí operan vuelos bajo Reglas de Vuelo Visual (VFR).
+
+* Espacio Aereo Clase E o D (Controlado): Al ascender a los 9,842 ft, el cohete 
+  penetra formalmente en pisos altitudinales donde transita la aviación 
+  comercial y privada bajo Reglas de Vuelo por Instrumentos (IFR) o corredores 
+  visuales de aproximación.
+
+Debido a que el T-03 carece de sistemas de guiado activo en tiempo real para 
+evadir tráfico aéreo comercial, la única vía legal y segura para su operación 
+es la segregación temporal del espacio aéreo mediante la creación de una Zona 
+de Exclusión.
+
+--------------------------------------------------------------------------------
+3. AGENCIA FEDERAL DE AVIACION CIVIL (AFAC)
+--------------------------------------------------------------------------------
+
+Ante la ausencia de una ventanilla única automatizada para cohetería académica 
+en México, el trámite se promueve mediante una Solicitud de Autorización Especial 
+de Operación dirigida a la Dirección de Seguridad Operacional de la AFAC o a la 
+Comandancia de Aeropuerto regional con jurisdicción en el sitio de pruebas.
+
+Modelado Geometrico del Cilindro de Seguridad:
+Para obtener la aprobación, la tesina debe documentar la justificación técnica 
+del volumen de espacio aéreo que se solicita restringir. Esto se define como un 
+Cilindro de Seguridad Operacional (TSA - Temporary Segregated Area) delimitado 
+matemáticamente por:
+
+* Centro de Masa Terrestre: Coordenadas geográficas exactas (WGS84) de la rampa 
+  de lanzamiento.
+* Radio de Exclusion en Tierra (R_seg): Calculado mediante simulaciones de 
+  trayectoria de 3 Grados de Libertad (3-DOF) o simulaciones estocásticas de 
+  Monte Carlo. Este radio representa la desviación estándar máxima (3-sigma) 
+  de la zona de impacto de fragmentos o del vehículo completo ante fallas del 
+  systema de recuperación o ráfagas de viento límite. Para un apogeo de 3 km, 
+  se estila un radio de seguridad mínimo en tierra de 1.5 a 2 Millas Nauticas 
+  (NM).
+* Techo Altitudinal de Exclusion: Se solicita un techo de servicio superior al 
+  apogeo nominal para absorber variaciones termodinámicas del motor. Para el 
+  T-03 (9,842 ft), el techo solicitado debe fijarse formalmente en un mínimo 
+  de 13,000 ft MSL (o nivel de vuelo equivalente según la presión atmosférica 
+  estándar).
+
+Proceso de Emision de un NOTAM (Notice to Air Missions):
+Una vez que la AFAC dictamina la viabilidad técnica y de seguridad del proyecto, 
+procesa internamente la orden para la emisión de un NOTAM de Peligro (D - Danger 
+Area). El documento de la tesina debe detallar este flujo operativo:
+
+1. Publicacion: SENEAM publica el NOTAM en los sistemas aeronáuticos oficiales 
+   con un mínimo de 24 a 72 horas de anticipación.
+2. Estructura del Mensaje: Alerta a todas las aeronaves civiles, militares y 
+   comerciales sobre una "actividad de lanzamiento de cohete no guiado".
+3. Vigencia: Define el día, la ventana horaria en formato UTC (Coordinated 
+   Universal Time), las coordenadas geográficas del cilindro y los límites 
+   verticales (ejemplo: From Surface to 13,000 ft MSL).
+
+--------------------------------------------------------------------------------
+4. SERVICIOS A LA NAVEGACION EN EL ESPACIO AEREO MEXICANO (SENEAM)
+--------------------------------------------------------------------------------
+
+SENEAM, como órgano desconcentrado encargado del control de tránsito aéreo y 
+telecomunicaciones aeronáuticas en México, actúa como la autoridad operativa 
+final el día de la ventana de lanzamiento.
+
+Protocolo de Coordinacion en Tiempo Real (Dia de Vuelo):
+La existencia de un NOTAM aprobado no otorga un permiso de ignición automático. 
+El Oficial de Seguridad en Tierra (Range Safety Officer - RSO) o el Líder Técnico 
+del proyecto debe ejecutar el siguiente protocolo con el Centro de Control de 
+Área (ACC) o la Torre de Control local asignada:
+
+[Establecimiento de Enlace]
+RSO Institucional <---> Torre de Control / ACC (SENEAM)
+                             |
+                             v
+              [Confirmación de Ventana NOTAM]
+                             |
+                             v
+           [Monitoreo de Radar en Tiempo Real]
+    (SENEAM valida la ausencia de tráfico comercial/VFR)
+                             |
+                             v
+              [Ventana de Lanzamiento Abierta]
+                "Autorización de Vuelo Libre"
+                             |
+                             v
+                     [IGNICION T-03]
+                             |
+                             v
+        [Cierre de Ventana y Liberación del Espacio]
+          (Confirmación de vector en tierra/recuperado)
+
+* Ventana de Lanzamiento Dinamica: Minutos antes del conteo regresivo, se 
+  efectúa una llamada de coordinación directa. SENEAM verifica en sus pantallas 
+  de radar que no existan tráficos comerciales desviados por meteorología ni 
+  aeronaves de aviación general cruzando las inmediaciones radiales del cilindro.
+
+* Vuelo Libre ("Go"): SENEAM otorga la ventana de lanzamiento en bloques 
+  dinámicos de tiempo (ventanas cortas de 10 a 15 minutos). Si hay tráfico en 
+  ruta, SENEAM ordenará un Hold (retención) en tierra.
+
+* Cierre de Operacion: Tras la recuperación del vector T-03, se notifica 
+  inmediatamente a SENEAM el éxito de la misión y la liberación del espacio 
+  aéreo, permitiendo restablecer el flujo normal del tráfico aeronáutico de 
+  la zona.
+================================================================================
+
+================================================================================
+MARCO NORMATIVO - CAPITULO II: REGULACION DE RADIOFRECUENCIAS Y TELEMETRIA
+================================================================================
+
+La computadora de vuelo Caronte V1 integrada en el vector Meteorum (T-03) 
+requiere el uso del espectro radioeléctrico para transmitir datos cinemáticos, 
+altitud, posición GPS y estado del vehículo en tiempo real hacia la estación 
+en tierra (GCS). Esta sección demuestra el cumplimiento del sistema con el 
+marco legal de telecomunicaciones vigente en los Estados Unidos Mexicanos.
+
+--------------------------------------------------------------------------------
+1. INSTITUTO FEDERAL DE TELECOMUNICACIONES (IFT) Y EL CNAF
+--------------------------------------------------------------------------------
+
+El Instituto Federal de Telecomunicaciones (IFT) es el órgano constitucional 
+autónomo encargado de regular, vigilar y promover el uso eficiente del espectro 
+radioeléctrico en México. Toda emisión radioeléctrica en territorio nacional 
+debe alinearse con el Cuadro Nacional de Atribución de Frecuencias (CNAF).
+
+* Atribución de la Banda 902-928 MHz:
+  De acuerdo con las disposiciones del CNAF, el segmento de frecuencias de 
+  902 MHz a 928 MHz (con frecuencia central nominal en 915 MHz) está atribuido 
+  en la Región 2 de la Unión Internacional de Telecomunicaciones (UIT) -que 
+  incluye a México- para aplicaciones Industriales, Científicas y Médicas (ISM).
+
+* Clasificación del Espectro Determinado como Libre:
+  El IFT clasifica este segmento como "Espectro Libre", lo que significa que 
+  puede ser utilizado por el público en general sin necesidad de una concesión, 
+  licencia o autorización de explotación comercial, siempre y cuando los 
+  equipos cumplan con las especificaciones técnicas operativas de baja potencia 
+  establecidas por el propio Instituto.
+
+--------------------------------------------------------------------------------
+2. CONDICIONES OPERATIVAS Y ACUERDOS DE USO DE LA BANDA ISM
+--------------------------------------------------------------------------------
+
+La utilización de la banda de 915 MHz por parte de la arquitectura de telemetría 
+de la computadora Caronte V1 (basada en modulación por espectro ensanchado LoRa) 
+está sujeta a las siguientes reglas técnico-jurídicas:
+
+* Cláusula de No Interferencia y No Protección:
+  La operación del sistema de telemetría del T-03 se realiza bajo el régimen de 
+  no interferencia y no protección. Esto implica un doble compromiso legal:
+  1. El sistema del cohete no debe causar interferencias perjudiciales a otros 
+     sistemas de telecomunicaciones licenciados o preferentes que operen en 
+     bandas adyacentes (como redes de telefonía móvil celular o radioenlaces).
+  2. El proyecto debe aceptar cualquier interferencia perjudicial recibida de 
+     estaciones autorizadas, eximiendo al IFT de cualquier responsabilidad 
+     operativa o de protección de señal.
+
+* Justificación Académica:
+  Al limitarse a transmisiones de ráfagas de telemetría intermitentes durante la 
+  ventana de lanzamiento autorizada, el impacto sobre el espectro local es 
+  despreciable, cumpliendo con el espíritu del uso científico y de investigación 
+  previsto para las bandas ISM.
+
+--------------------------------------------------------------------------------
+3. ANALISIS ANALITICO DE LA POTENCIA RADIADA ISOTROPICA EFECTIVA (EIRP)
+--------------------------------------------------------------------------------
+
+Para certificar el cumplimiento normativo ante el IFT, el documento de la tesina 
+debe incluir la memoria de cálculo de la Potencia Radiada Isotrópica Efectiva 
+(EIRP - Effective Isotropic Radiated Power) de la computadora Caronte V1.
+
+Marco Límite de la Norma del IFT:
+Las disposiciones técnicas aplicables a dispositivos de radiocomunicación por 
+espectro ensanchado que operan en la banda 902-928 MHz estipulan los siguientes 
+valores máximos permitidos:
+- Potencia máxima conducida en la salida del transmisor: 1.0 Watt (30 dBm).
+- Potencia Radiada Isotrópica Efectiva (EIRP) máxima: 4.0 Watts (36 dBm).
+
+Ecuación de Balance de Enlace del Transmisor (Caronte V1):
+Para determinar la EIRP del sistema a bordo, se aplica la siguiente fórmula:
+
+EIRP = P_tx - L_c + G_a
+
+Donde:
+- EIRP = Potencia Radiada Isotrópica Efectiva (expresada en dBm).
+- P_tx = Potencia de salida conducida por el módulo de radio (dBm).
+- L_c  = Pérdidas totales en la trayectoria de transmisión física (dB), 
+         que incluyen atenuación por cables coaxiales, adaptadores y conectores 
+         SMA en la PCB.
+- G_a  = Ganancia de la antena transmisora a bordo del cohete (dBi).
+
+Caso de Estudio y Validación Técnica de Caronte V1:
+Asumiendo la configuración física estándar de la aviónica para el vector T-03, 
+se realiza la siguiente sustitución paramétrica:
+
+1. Potencia del Transmisor (LoRa SX1276/SX1262):
+   P_tx = +20 dBm (Equivalente a 100 mW, operando a máxima capacidad nominal).
+
+2. Pérdidas por Conectores y Cable de Acoplamiento (Pigtail U.FL a SMA):
+   L_c = 0.5 dB (Pérdida típica estimada a una frecuencia de 915 MHz).
+
+3. Ganancia de la Antena del Vector (Antena helicoidal o dipolo omnidireccional):
+   G_a = +2.15 dBi (Ganancia de un dipolo ideal de media onda).
+
+Resolución del Balance de Potencia:
+EIRP = 20 dBm - 0.5 dB + 2.15 dBi
+EIRP = 21.65 dBm
+
+Conversión a Unidades de Potencia Lineal (Miliwatts):
+EIRP (mW) = 10^(21.65 / 10)
+EIRP (mW) = 146.22 mW (0.146 Watts)
+
+--------------------------------------------------------------------------------
+4. DICTAMEN DE CONFORMIDAD NORMATIVA
+--------------------------------------------------------------------------------
+
+Al contrastar los resultados analíticos de la computadora de vuelo Caronte V1 
+frente a las restricciones legales impuestas por el Instituto Federal de 
+Telecomunicaciones (IFT), se concluye lo siguiente:
+
+1. Potencia Conducida: La potencia de salida del módulo (20 dBm / 100 mW) se 
+   encuentra un 90% por debajo del límite legal de conducción (30 dBm / 1 W).
+2. Potencia Radiada: La EIRP obtenida (21.65 dBm / 146.22 mW) se sitúa 
+   significativamente por debajo del umbral máximo de radiación (36 dBm / 4 W) 
+   permitido para bandas libres en territorio mexicano.
+
+Por tanto, el sistema de telemetría y seguimiento del Meteorum (T-03) queda 
+técnicamente validado como una estación de radiocomunicaciones de baja potencia 
+totalmente integrada al marco legal nacional, garantizando que su operación no 
+provocará interferencias perjudiciales en los sistemas de comunicación locales.
+================================================================================
+
+
+================================================================================
+MARCO NORMATIVO - CAPITULO III: REGULACION DE MATERIALES ENERGETICOS Y PIROTECNIA
+================================================================================
+
+El desarrollo, almacenamiento, transporte y operacion de los motores de 
+propelente solido (quimica base APCP o de base nitrato) y las cargas pirotecnicas 
+de eyeccion (polvora negra o iniciadores electricos) para los sistemas de 
+recuperacion del vector Meteorum (T-03) estan regulados de manera estricta en 
+el territorio mexicano. Esta seccion detalla el encuadre legal bajo la 
+jurisdiccion de las autoridades militares.
+
+--------------------------------------------------------------------------------
+1. JURISDICCION DE LA SECRETARIA DE LA DEFENSA NACIONAL (SEDENA)
+--------------------------------------------------------------------------------
+
+En Mexico, el control de toda sustancia clasificada como explosiva, asi como de 
+sus precursores quimicos quimicamente inestables o de alta reactividad, es 
+competencia exclusiva del Ejecutivo Federal por conducto de la Secretaria de la 
+Defensa Nacional (SEDENA), avalado por la Direccion General de Registro Federal 
+de Armas de Fuego y Control de Explosivos.
+
+* Ley Federal de Armas de Fuego y Explosivos (LFAFE):
+  - Articulo 37: Establece que la fabricacion, comercio, importacion, 
+    exportacion y actividades conexas de armas, municiones, polvoras y 
+    explosivos, artificios y substancias quimicas relacionadas con ellos, 
+    quedan sujetas a la regulacion y permisos de la SEDENA.
+  - Articulo 41: Determina que las autorizaciones correspondientes para 
+    establecimientos o actividades relacionadas con explosivos seran otorgadas 
+    unicamente cuando no se altere la seguridad publica ni la defensa nacional.
+
+* Reglamento de la LFAFE:
+  - Seccion de Explosivos: Regula las condiciones de seguridad obligatorias que 
+    deben cumplir los espacios fisicos dedicados a la manipulacion y resguardo 
+    de quimicos energiticos, exigiendo la implementacion de pararrayos, lineas 
+    de descarga estatica, control de humedad y muros de contencion de presion.
+
+--------------------------------------------------------------------------------
+2. REGULACION SOBRE ADQUISICION, TRANSPORTACION Y ALMACENAMIENTO
+--------------------------------------------------------------------------------
+
+Para los fines practicos de la tesina y la ejecucion del proyecto T-03, la 
+adquisicion y el manejo de los quimicos precursores se desglosan en tres 
+fases de control obligatorio:
+
+* Adquisicion Legal de Materias Primas y Componentes:
+  La compra de sustancias precursoras oxidantes (como perclorato de amonio o 
+  nitrato de potasio) o de motores comerciales COTS (Commercial Off-The-Shelf) 
+  debidamente certificados debe realizarse a traves de proveedores nacionales 
+  o importadores que cuenten con el Permiso General otorgado por la SEDENA. 
+  Cada transaccion exige el registro institucional de la universidad para 
+  justificar el destino final del material.
+
+* Regimen de Transportacion (Guia de Transito):
+  El traslado de los motores o de los compuestos quimicos desde las instalaciones 
+  del laboratorio universitario hasta el sitio de lanzamiento validado por la 
+  AFAC no puede realizarse de forma libre. Requiere la tramitacion de una 
+  "Guia de Transito" o un Permiso Extraordinario de Transportacion emitido por 
+  la Comandancia de la Zona Militar local. Este documento especifica:
+  1. Identidad y volumen exacto del material energetico transportado.
+  2. Ruta terrestre autorizada (origen y destino).
+  3. Medios de contencion y seguridad contra ignicion termica o mecanica a bordo 
+     del vehiculo de transporte.
+
+* Almacenamiento Temporal de Cargas de Recuperacion:
+  Las cargas pirotecnicas destinadas a la separacion de etapas y al despliegue 
+  de los paracaidas (típicamente iniciadores electricos o cerillos electronicos 
+  y sistemas de presion por gas o polvora) deben almacenarse en polvorines 
+  temporales o contenedores de seguridad antiestaticos y antiflama, aislados de 
+  cualquier fuente de radiacion electromagnetica de alta potencia para evitar 
+  activaciones accidentales por induccion.
+
+--------------------------------------------------------------------------------
+3. ENCUADRE LEGAL PARA PROYECTOS ACADEMICOS Y CIENTIFICOS
+--------------------------------------------------------------------------------
+
+Es fundamental plasmar en el cuerpo de la tesina la diferenciacion legal del 
+proyecto frente a la pirotecnia recreativa comercial o los artefactos de uso 
+belico, fundamentando la operacion bajo el amparo de la investigacion cientifica:
+
+* Delimitacion Frente a la Pirotecnia Recreativa (Clase Mexicana):
+  A diferencia de los artificios pirotecnicos regulados para festividades, los 
+  motores de coheteria experimental de alta potencia poseen perfiles de empuje, 
+  estabilidad termica y control de combustion orientados exclusivamente al 
+  desarrollo vectorial y de ingenieria aeroespacial. No contienen mezclas de 
+  efecto sonoro o visual destructivo no controlado.
+
+* Justificacion del Amparo Institucional:
+  La operacion se encuadra juridicamente como una actividad de caracter 
+  estrictamente academico y de investigacion cientifica basica y aplicada. 
+  Ante las autoridades de la SEDENA, el proyecto T-03 se justifica mediante la 
+  coordinacion de los siguientes elementos de control institucional:
+  - Carta de Aval Universitario firmado por las maximas autoridades de la 
+    institucion educativa, certificando que los materiales se emplean con fines 
+    didacticos y de desarrollo tecnologico.
+  - Bitacora de Pruebas Estaticas y Dinamicas donde se registran los calculos 
+    de diseño, perfiles de presion de camara y analisis de riesgo de falla.
+  - Oficial de Seguridad de Campo (Range Safety Officer - RSO) institucional, 
+    quien asume la responsabilidad tecnica de verificar el cumplimiento de los 
+    protocolos de manejo seguro en el area de pruebas.
+
+Este marco legal asegura que el uso de materiales energeticos en el Meteorum 
+(T-03) este plenamente protegido ante las leyes de control federales, mitigando 
+responsabilidades civiles o penales y demostrando la trazabilidad institucional 
+del proyecto.
+================================================================================
+
+================================================================================
+MARCO NORMATIVO - CAPITULO IV: ESTANDARES INTERNACIONALES Y BUENAS PRACTICAS
+================================================================================
+
+Ante la ausencia de una Norma Oficial Mexicana (NOM) especifica que regule los 
+criterios de diseño ingenieril, estabilidad, gestion de riesgos en tierra y 
+operacion de vehiculos vectoriales experimentales de alta potencia, el proyecto 
+Meteorum (T-03) adopta la doctrina y los estandares tecnicos internacionales. 
+Esto otorga validez metodologica y cientifica a la tesina bajo un marco de 
+gestion de riesgos internacionalmente aceptado.
+
+--------------------------------------------------------------------------------
+1. NATIONAL FIRE PROTECTION ASSOCIATION (NFPA) - NFPA 1127
+--------------------------------------------------------------------------------
+
+La norma NFPA 1127 ("Code for High Power Rocketry") constituye el pilar 
+fundamental para el diseño de los sistemas de seguridad en tierra y protocolos 
+de lanzamiento del vector T-03.
+
+* Delimitacion de Areas de Seguridad y Distancias Minimas:
+  El estandar obliga al calculo de un radio de evacuacion en la linea de vuelo 
+  basado en el impulso total acumulado del motor de propelente solido (segun la 
+  clasificacion alfabetica de la NFPA/TRA). Para motores de alta potencia (clases 
+  H a O), se implementan las siguientes restricciones en rampa:
+  - Distancia minima para personal no esencial: Definida por la tabla de 
+    distancias de seguridad de NFPA 1127 (ejemplo: minimo 61 metros o 200 pies 
+    para motores clase K).
+  - El diseño de la rampa de lanzamiento debe incorporar un deflector de llama 
+    (blast deflector) fabricado en acero estructural para prevenir la ignicion 
+    de la vegetacion circundante.
+
+* Especificaciones del Sistema de Ignicion Remota:
+  NFPA 1127 dicta requisitos estrictos para el hardware de ignicion, los cuales 
+  fueron integrados en los sistemas de control de tierra del T-03:
+  1. El sistema debe operar de forma estrictamente remota, con un actuador 
+     electrico cableado o inalambrico digital codificado a una distancia segura.
+  2. Inclusión obligatoria de una llave de seguridad fisica (safety key) en la 
+     consola de control de tierra. Si la llave esta removida, el circuito de 
+     potencia queda fisicamente abierto e interconectado a tierra (shunted), 
+     impidiendo cualquier disparo accidental por induccion o falla electrica.
+
+--------------------------------------------------------------------------------
+2. FEDERAL AVIATION ADMINISTRATION (FAA AST) - FAA PART 101 SUBPART C
+--------------------------------------------------------------------------------
+
+Aunque la Administracion Federal de Aviacion pertenece a los Estados Unidos, su 
+Oficina de Transporte Espacial Comercial (AST) dicta la clasificacion de 
+coheteria amateur mas utilizada a nivel global en la ingenieria aeroespacial.
+
+* Clasificacion del Vector Meteorum (T-03):
+  Bajo los criterios de la FAA Part 101.22, el T-03 califica formalmente como un 
+  "Cohete Amateur de Clase 2" (High-Power Rocket). Esto se justifica por los 
+  siguientes limites parametricos superados:
+  - El vehiculo utiliza un motor con un impulso total superior a 160 Newton-segundo 
+    (limite de Clase 1).
+  - La masa total del vehiculo excede los 1,500 gramos.
+  - Cuenta con un diseño multietapa y avionica activa.
+
+* Analisis de Riesgo de Trayectoria y Estabilidad:
+  La adopcion de la subparte C justifica la aplicacion de margenes de seguridad 
+  en el analisis de la trayectoria del vector:
+  - Margen de Estabilidad Estatica: Se exige que el Centro de Presion (CP) se 
+    encuentre por detras del Centro de Gravedad (CG) durante todas las fases del 
+    vuelo atmosferico con un margen minimo de 1.5 a 2.0 calibres (diametros del 
+    fuselaje), garantizando un vuelo predecible dentro de la zona de exclusion.
+  - Calculo de Dispersion (Debris Risk Analysis): Define los criterios para 
+    evaluar el area potencial de caida de componentes bajo la premisa de una 
+    falla catastrofica estructurada en el apogeo.
+
+--------------------------------------------------------------------------------
+3. TRIPOLI ROCKETRY ASSOCIATION (TRA) Y NATIONAL ASSOCIATION OF ROCKETRY (NAR)
+--------------------------------------------------------------------------------
+
+Los codigos de seguridad combinados de la TRA y la NAR representan el estandar 
+operativo de facto en la industria de coheteria experimental universitaria para 
+configuraciones complejas de multiples etapas y recuperacion electronica activa.
+
+* Codigo de Seguridad para Coheteria de Doble Etapa (Multi-Stage Systems):
+  Dado que el T-03 implementa un sistema de doble etapa, la TRA estipula riesgos 
+  criticos de desviacion angular que deben ser mitigados por diseño de software 
+  y hardware en la computadora de vuelo Caronte V1:
+  - Bloqueo por Angulo Critico: La logica de programacion integrada debe inhibir 
+    por completo la señal de ignicion del motor de la segunda etapa (sustainer) 
+    si los sensores inerciales (IMU) detectan que el cohete se ha desviado mas 
+    de 20 grados respecto al eje vertical de lanzamiento antes de la separacion. 
+    Esto evita que la segunda etapa se encienda apuntando hacia el horizonte o 
+    la superficie.
+
+* Criterios de Redundancia y Manejo de Avionica Activa:
+  Los estandares de la TRA exigen la validacion cruzada de eventos para evitar 
+  fallas por choque de presion dinamica (falsos apogeos en vuelo transonico o 
+  cambios abruptos de velocidad):
+  - El despliegue del paracaidas de frenado (drogue) en el apogeo debe requerir 
+    la confirmacion dual de un sensor barometrico (lectura de derivada de presion 
+    cero o positiva) y un acelerometro (deteccion de inversion de aceleracion), 
+    minimizando el riesgo de una eyeccion estructural prematura a alta velocidad.
+================================================================================

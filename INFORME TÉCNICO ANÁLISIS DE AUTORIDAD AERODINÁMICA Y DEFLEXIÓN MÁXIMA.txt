@@ -1,0 +1,218 @@
+INFORME TECNICO: ANALISIS DE AUTORIDAD AERODINAMICA Y DEFLEXION MAXIMA
+Proyecto: Trinity / Mision Meteorum (Vehiculo T-03)
+Documento de Referencia: Simulacion analitica y limites de saturacion mecanica del actuador canard.
+
+===============================================================================
+1. DESCRIPCION GENERAL DEL ESTUDIO
+===============================================================================
+Este documento resume y analiza el estudio cinematico-aerodinamico realizado para determinar la autoridad de control real del sistema de aletas moviles de la segunda etapa del vehiculo T-03. El objetivo primordial es evaluar la velocidad a la cual el momento de charnela (hinge moment) generado por las cargas aerodinamicas iguala y satura el torque maximo disponible entregado por los servomotores (25 kg.cm), forzando una reduccion en la deflexion maxima permitida para evitar el estallamiento (stall) mecanico del actuador.
+
+===============================================================================
+2. PARAMETROS MECANICOS Y MATEMATICOS DE DISENO
+===============================================================================
+Los calculos implementados en el script de simulacion consideran las siguientes constantes y relaciones fundamentales:
+
+* Densidad del Aire (rho): 1.225 kg/m^3 (Condiciones estandar a nivel del mar).
+* Superficie Expuesta de la Aleta (S_aleta): 0.00777 m^2.
+* Brazo de Charnela (d_CP): 0.024 m (Distancia desde el Centro de Presion de la aleta hasta su eje fisico de rotacion).
+* Brazo de Alabeo (b_roll): 0.0875 m (Distancia desde el eje longitudinal del cohete al CP de la aleta).
+* Torque Maximo Nominal del Servo (tau_servo): 2.5 N.m (Equivalente a 25 kg.cm).
+* Relacion de Transmision Cinematica (i): 1.25 (Brazo Aleta [25mm] / Brazo Servo [20mm]).
+* Eficiencia Mecanica (eta): 0.85 (15% de perdidas estimadas por friccion en varillajes y rotulas).
+* Limite Fisico Estatico (delta_tope): 35 grados (Toque mecanico de las aletas en la carcasa).
+
+2.1. Ecuacion de Torque Disponible en el Eje de la Aleta:
+tau_disponible = tau_servo * i * eta = 2.5 N.m * 1.25 * 0.85 = 2.65625 N.m
+
+2.2. Fuerza de Sustentacion Maxima Soportable por el Actuador (L_max):
+L_max = tau_disponible / d_CP = 2.65625 N.m / 0.024 m = 110.677 N
+
+Cualquier combinacion de velocidad y angulo de deflexion que genere una fuerza de sustentacion por aleta superior a 110.677 N provocara la saturacion del servomotor.
+
+===============================================================================
+3. SINTESIS DE RESULTADOS: LIMITE DE DEFLEXION MAXIMA (Resultados_Deflexion.csv)
+===============================================================================
+El analisis del comportamiento dinamico revela tres regiones operacionales criticas a lo largo del rango de velocidad consultado (10 m/s a 350 m/s):
+
+1. Zona de Autoridad Plena (10 m/s <= V <= 68.38 m/s):
+A bajas velocidades, la presion dinamica es insuficiente para generar momentos que reten al servo. El sistema conserva su capacidad maxima de deflexion de 35.0 grados, otorgando una respuesta sumamente agresiva indispensable para las fases iniciales posteriores al despegue, donde la baja velocidad requiere angulos elevados para generar fuerzas de correccion significativas.
+
+2. Zona de Atenuacion Dinamica (68.38 m/s < V <= 236.6 m/s):
+Pasando los 68.38 m/s, la curva de deflexion permitida decae de forma parabolica inversa. En el punto de burnout de la primera etapa y separacion (V aprox. 237 m/s), el software restringe la deflexion maxima a 14.41 grados. Aunque el angulo se ha reducido a menos de la mitad, la efectividad del control no disminuye debido al aumento de la velocidad del flujo.
+
+3. Zona de Alta Velocidad y Margen Critico (V -> 350 m/s):
+Al aproximarse a la barrera transonica y velocidad maxima de prueba (350 m/s), el actuador se encuentra severamente limitado, permitiendo una deflexion maxima absoluta de solo 7.85 grados. En esta fase, desviaciones mayores causarian danos estructurales en las varillas o el sobrecalentamiento/bloqueo de los servomotores.
+
+===============================================================================
+4. SINTESIS DE RESULTADOS: EFECTO DINAMICO A 10 GRADOS FIJOS (Resultados_Efectos_10deg.csv)
+===============================================================================
+Para evaluar la ganancia del sistema de control, se simulo el efecto de una deflexion fija de 10 grados en las cuatro aletas (configuracion tipica para correcciones de alabeo o guinada controlada):
+
+* Fuerza de Sustentacion (Lift): Comienza a registrarse tras los limites del umbral CFD (30.6 m/s) con apenas 1.20 N, escalando de forma cuadratica hasta alcanzar 68.17 N a velocidad de separacion (236.6 m/s) y un pico masivo de 151.87 N a 350 m/s. Esto demuestra que pequenos angulos en altas velocidades proveen fuerzas de restauracion titanicas.
+
+* Torque de Alabeo (Roll Torque): Derivado directamente de la sustentacion aplicada al brazo de palanca del fuselaje (0.0875 m). A la velocidad de separacion genera un momento neto de 5.96 N.m, y llega hasta los 13.29 N.m a maxima velocidad.
+
+* Velocidad Angular Estacionaria (Omega): Estima la tasa de rotacion pura en el eje longitudinal en ausencia de amortiguamiento corporal. La tasa de roll potencial escala linealmente de 19.94 rad/s (1,142 deg/s) a 10 m/s, cruzando por los 472.95 rad/s en el momento del hot-staging, hasta un limite teorico extremo de 698.13 rad/s (39,999 deg/s) a 350 m/s.
+
+[NOTA DE CONTEXTO PARA CLAUDE/TESINA]: Estos datos demuestran matematicamente que el sistema de control cuenta con 'autoridad compensada'. A pesar de que la mecanica restringe el movimiento de la aleta a velocidades supersonicas/transonicas para proteger los servos, la fisica del fluido compensa la perdida de angulo incrementando drasticamente la fuerza por unidad de grado deflectado. Esto valida que la computadora Caronte V1 mantendra el control completo de la orientacion de la segunda etapa con sus 0.178 calibres de estabilidad pasiva.
+
+===============================================================================
+5. CODIGO FUENTE COMPLETO (MATLAB SCRIPT)
+===============================================================================
+A continuacion se adjunta de manera integra el script desarrollado para la ejecucion de este analisis numerico, el cual extrae e interpola las matrices de coeficientes de sustentacion (CL) obtenidas a traves de las simulaciones en la plataforma CFD (SimScale):
+
+% Script para calcular la deflexion maxima y el efecto de deflexion
+% Integrando relacion de transmision mecanica, eficiencia y generacion de tablas
+clear; clc; close all;
+
+%% Parametros Modificables
+% Propiedades atmosfericas y del cohete
+rho = 1.225;                % Densidad del aire (kg/m^3)
+S_aleta = 0.00777;          % Area de la aleta expuesta (m^2)
+distancia_CP_eje = 0.024;   % Distancia del Centro de Presion de la aleta al eje de rotacion (m)
+brazo_roll = 0.0875;        % Distancia del eje longitudinal del cohete al CP de la aleta (m)
+
+% Propiedades del mecanismo de actuacion (Servo y Varillaje)
+torque_max_servo = 2.5;     % Torque maximo nominal del servo (N*m)
+brazo_servo = 0.02;         % Longitud del brazo de palanca en el servo (m)
+brazo_aleta = 0.025;        % Longitud del brazo de palanca en la aleta (m)
+eficiencia_mecanica = 0.85; % Eficiencia del sistema (0 a 1) por perdidas de friccion
+deflexion_tope = 35;        % Deflexion maxima fisica del mecanismo (grados)
+
+% Calculo de la relacion de transmision (Ventaja Mecanica)
+relacion_transmision = brazo_aleta / brazo_servo;
+
+% Rango de velocidades a analizar para el T-03
+V_query = linspace(10, 350, 100); % m/s
+
+%% Datos de CL extraidos de la simulacion CFD
+% Velocidades (m/s)
+V_data = [30.00, 120.00, 190.00, 260.00, 350.00];
+
+% Angulos de ataque (grados)
+Alpha_data = [0.00, 1.11, 2.22, 2.50, 2.67, 3.33, 4.44, 5.00, 5.33, 5.56, 6.67, ...
+7.50, 7.78, 8.00, 8.89, 10.00, 12.00, 12.50, 14.00, 14.50, 15.00, 16.00, 17.00, ...
+17.50, 18.50, 19.50, 20.00, 21.00, 22.00, 22.50, 23.50, 24.00, 25.00, 26.00, 26.50, ...
+27.50, 28.00, 29.00, 30.00, 30.50, 31.50, 32.50, 33.00, 34.00, 35.00, 35.50, 38.00];
+
+% Matriz de Coeficientes de Sustentacion (CL) interpolados
+CL_data = [
+    0.00164, 0.00163, 0.00161, 0.00159, 0.00159;
+    0.02741, 0.02720, 0.02685, 0.02642, 0.02643;
+    0.05481, 0.05439, 0.05369, 0.05284, 0.05286;
+    0.06173, 0.06126, 0.06045, 0.05949, 0.05951;
+    0.06581, 0.06530, 0.06443, 0.06341, 0.06343;
+    0.08200, 0.08137, 0.08029, 0.07902, 0.07905;
+    0.10931, 0.10846, 0.10702, 0.10532, 0.10536;
+    0.12328, 0.12232, 0.12069, 0.11877, 0.11881;
+    0.13580, 0.13475, 0.13295, 0.13084, 0.13088;
+    0.13686, 0.13580, 0.13399, 0.13186, 0.13190;
+    0.16434, 0.16307, 0.16090, 0.15835, 0.15839;
+    0.18512, 0.18369, 0.18125, 0.17838, 0.17842;
+    0.19191, 0.19043, 0.18789, 0.18492, 0.18497;
+    0.21144, 0.20982, 0.20703, 0.20376, 0.20380;
+    0.23332, 0.23153, 0.22846, 0.22485, 0.22490;
+    0.27027, 0.26819, 0.26462, 0.26045, 0.26051;
+    0.33219, 0.32964, 0.32525, 0.32011, 0.32019;
+    0.34771, 0.34503, 0.34044, 0.33507, 0.33515;
+    0.39879, 0.39572, 0.39046, 0.38430, 0.38439;
+    0.43485, 0.43150, 0.42577, 0.41905, 0.41909;
+    0.45031, 0.44684, 0.44090, 0.43394, 0.43398;
+    0.46802, 0.46441, 0.45823, 0.45100, 0.45104;
+    0.52683, 0.52277, 0.51582, 0.50769, 0.50795;
+    0.53690, 0.53277, 0.52568, 0.51739, 0.51766;
+    0.55697, 0.55269, 0.54533, 0.53673, 0.53701;
+    0.58988, 0.58535, 0.57755, 0.56844, 0.56873;
+    0.60633, 0.60167, 0.59366, 0.58430, 0.58460;
+    0.64455, 0.63960, 0.63108, 0.62112, 0.62145;
+    0.68112, 0.67588, 0.66689, 0.65636, 0.65671;
+    0.69939, 0.69402, 0.68478, 0.67398, 0.67433;
+    0.73595, 0.73030, 0.72058, 0.70922, 0.70959;
+    0.75330, 0.74751, 0.73756, 0.72592, 0.72630;
+    0.78799, 0.78193, 0.77152, 0.75935, 0.75975;
+    0.82267, 0.81635, 0.80548, 0.79278, 0.79319;
+    0.83549, 0.82907, 0.81802, 0.80512, 0.80554;
+    0.86113, 0.85451, 0.84313, 0.82984, 0.83027;
+    0.87395, 0.86723, 0.85568, 0.84219, 0.84263;
+    0.89959, 0.89267, 0.88079, 0.86691, 0.86736;
+    0.92523, 0.91811, 0.90590, 0.89163, 0.89209;
+    0.93805, 0.93083, 0.91845, 0.90399, 0.90446;
+    0.96369, 0.95627, 0.94356, 0.92871, 0.92918;
+    0.98933, 0.98171, 0.96867, 0.95343, 0.95391;
+    1.00215, 0.99443, 0.98122, 0.96578, 0.96628;
+    1.02779, 1.01987, 1.00633, 0.99050, 0.99100;
+    1.05343, 1.04531, 1.03144, 1.01522, 1.01573;
+    1.06625, 1.05803, 1.04399, 1.02758, 1.02810;
+    1.13035, 1.12163, 1.10675, 1.08935, 1.08991
+];
+
+%% Creacion de la Funcion de Interpolacion
+[V_mesh, Alpha_mesh] = meshgrid(V_data, Alpha_data);
+get_CL = @(v, a) interp2(V_mesh, Alpha_mesh, CL_data, v, a, 'linear', 0); 
+
+%% 1. Calculo de Deflexion Maxima con Ventaja Mecanica
+deflexion_max_calculada = zeros(size(V_query));
+torque_disponible_aleta = torque_max_servo * relacion_transmision * eficiencia_mecanica;
+
+for i = 1:length(V_query)
+    v = V_query(i);
+    q_S = 0.5 * rho * v^2 * S_aleta;
+    
+    % Hinge Moment Aerodinamico maximo que el servo puede contrarrestar
+    L_max = torque_disponible_aleta / distancia_CP_eje;
+    
+    % CL maximo permitido por el actuador a esta velocidad
+    CL_max_permitido = L_max / q_S;
+    
+    % Barrido de angulos de ataque posibles
+    alphas_test = linspace(0, deflexion_tope, 100);
+    CL_test = arrayfun(@(a) get_CL(v, a), alphas_test);
+    
+    % Identificar en que angulo el CL supera la capacidad mecanica
+    idx = find(CL_test >= CL_max_permitido, 1);
+    
+    if isempty(idx)
+        deflexion_max_calculada(i) = deflexion_tope;
+    else
+        % Interpolacion lineal para cruce exacto
+        if idx > 1
+            a1 = alphas_test(idx-1); a2 = alphas_test(idx);
+            cl1 = CL_test(idx-1); cl2 = CL_test(idx);
+            alpha_cruce = a1 + (CL_max_permitido - cl1) * (a2 - a1) / (cl2 - cl1);
+            deflexion_max_calculada(i) = min(alpha_cruce, deflexion_tope);
+        else
+            deflexion_max_calculada(i) = 0; 
+        end
+    end
+end
+
+%% 2. Efecto Fisico de una Deflexion de 10 Grados
+deflexion_fija = 10;
+Fuerza_Lift_10deg = zeros(size(V_query));
+Torque_Roll_10deg = zeros(size(V_query));
+Omega_alcanzable_10deg = zeros(size(V_query));
+
+for i = 1:length(V_query)
+    v = V_query(i);
+    CL_10 = get_CL(v, deflexion_fija);
+    
+    % Fuerza de sustentacion (Lift) y Torque de Alabeo (Roll)
+    L_10 = 0.5 * rho * v^2 * S_aleta * CL_10;
+    Fuerza_Lift_10deg(i) = L_10;
+    Torque_Roll_10deg(i) = L_10 * brazo_roll;
+    
+    % Estimacion de Velocidad Angular Estacionaria (rad/s)
+    Omega_alcanzable_10deg(i) = (deflexion_fija * pi / 180) * (v / brazo_roll); 
+end
+
+%% 3. Generacion y Exportacion de Tablas
+Tabla_Deflexion = table(V_query', deflexion_max_calculada', ...
+    'VariableNames', {'Velocidad_m_s', 'Deflexion_Max_grados'});
+
+Tabla_Efectos_10deg = table(V_query', Fuerza_Lift_10deg', Torque_Roll_10deg', Omega_alcanzable_10deg', ...
+    'VariableNames', {'Velocidad_m_s', 'Sustentacion_N', 'Torque_Alabeo_Nm', 'Omega_rad_s'});
+
+% Exportar a archivos CSV
+writetable(Tabla_Deflexion, 'Resultados_Deflexion.csv');
+writetable(Tabla_Efectos_10deg, 'Resultados_Efectos_10deg.csv');
+disp('Tablas exportadas exitosamente a .csv');

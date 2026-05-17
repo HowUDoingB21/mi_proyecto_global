@@ -1,0 +1,125 @@
+REQUISITOS FORMALES Y ESTRUCTURA CAPITULAR PARA EL REPORTE DE PROYECTO INTEGRADOR (R.P.I.)
+Universidad Marista de Guadalajara - Ingenieria Aeroespacial
+Documento de directrices de evaluacion institucional para el vehiculo T-03 (Meteorum)
+
+===============================================================================
+1. REQUISITOS DE EXTENSION, ENTREGA Y ETICA (8vo SEMESTRE)
+===============================================================================
+* Extension minima obligatoria: 35 cuartillas de contenido neto (hagamos el documento tan largo como resulte necesario, no limites la informacion).
+* Elementos excluidos del conteo de cuartillas: Portada, contraportada, indices, resumen ejecutivo (abstract), referencias bibliograficas y anexos. El contenido de los capitulos e introduccion debe sumar al menos 35 paginas por si solo.
+* Formato de entrega digital: Archivo PDF perfectamente estructurado enviado a coordinacion.aeroespacial@umg.edu.mx.
+* Fecha limite de entrega institucional: 17 de mayo de 2026.
+
+===============================================================================
+2. FORMATO ESTILISTICO Y CONFIGURACION DE PAGINA
+===============================================================================
+* Tipo y tamano de fuente: Arial de 11 puntos para todo el texto principal.
+* Notas al pie de pagina: Utilizadas exclusivamente para complementar o ampliar informacion (nunca para referencias bibliograficas). Deben escribirse en Arial de 10 puntos con texto justificado.
+* Margenes del documento:
+  - Superior: 2.5 cm
+  - Inferior: 2.5 cm
+  - Izquierdo: 2.5 cm
+  - Derecho: 2.5 cm
+  - Encabezado y Pie de pagina: 1.25 cm
+* Paginacion y numeracion:
+  - Colocacion: Numeros arabigos colocados de forma consecutiva en el centro de la parte inferior de la hoja.
+  - Excepcion: La portada no se numera.
+  - Inicio de numeracion: La introduccion, el capitulado, referencias y anexos comienzan su numeracion en la pagina 1 (arabigo).
+* Espaciado e interlineado:
+  - Interlineado general del texto: 1.5 lineas.
+  - Interlineado especial: Sencillo (1.0) para el texto dentro de figuras, tablas o ecuaciones matematicas.
+  - Saltos de pagina: Cada capitulo nuevo debe iniciar obligatoriamente en una hoja limpia, dejando el espacio en blanco sobrante al final de la pagina anterior.
+* Parrafeo y alineacion:
+  - Primer parrafo de cualquier seccion o capitulo: Completamente justificado al margen izquierdo, SIN sangria.
+  - Segundo parrafo en adelante: Se debe aplicar una sangria obligatoria de 1.0 cm en la primera linea de cada parrafo hasta concluir el capitulo.
+* Escritura de numeros, siglas y acronimos:
+  - Numeros de un solo digito (0 al 9): Se escriben estrictamente con letra (ej. cero, uno, dos, tres), a menos que refieran unidades de medida (ej. 3 horas, 5 centimetros, 2 kilogramos).
+  - Numeros de dos o mas digitos: Se escriben con numeros arabigos (ej. 10, 345).
+  - Primera mencion de siglas/acronimos: Escribir el significado completo primero y el acronimo entre parentesis. Ejemplo: Encuentro Mexicano de Ingenieria en Coheteria Experimental (ENMICE) o Agencia Federal de Aviacion Civil (A.F.A.C.). Menciones subsecuentes usaran solo el acronimo. Si se menciona una sola vez en todo el documento, no se usa acronimo.
+
+===============================================================================
+3. REGLAS DE REDACCION, CITACION Y OBJETOS VISUALES
+===============================================================================
+* Persona gramatical: Toda la redacción debe ser estrictamente en TERCERA PERSONA (ej. "se presenta", "se considera", "se desarrollo"). Queda prohibida la redaccion en primera persona singular o plural.
+* Estilo de citacion: Estrictamente Normas APA - 7ma (septima) edicion.
+  - Citas cortas (Menores a 40 palabras): Se integran dentro del parrafo entre comillas, manteniendo Arial 11. Ejemplo: (Vizcaino 2017, p. 60).
+  - Citas largas (Mayores a 40 palabras): Parrafo separado, interlineado sencillo, sin comillas, con sangria izquierda y derecha de 1.0 cm en todo el bloque, en Arial 11.
+  - Citacion no textual (Parafraseo): Se presenta sin comillas, integrando al autor y año en el texto, omitiendo el numero de pagina. Es obligatorio usar parafraseo correcto y evitar copias textuales no acreditadas.
+* Tablas, Figuras y Graficos:
+  - Identificacion: Deben llevar la denominación y numero del objeto en la parte superior (ej. Figura 2, Tabla 1, Grafico 4, Esquema 1, Fotografia 3). El titulo descriptivo va en el renglon inmediatamente inferior.
+  - Fuente de datos: Es obligatorio colocar en la parte inferior de la tabla o figura la fuente de origen (ej. "Fuente: Elaboracion propia" o el autor correspondiente). Las notas aclaratorias se asientan debajo de la fuente.
+  - Dimensiones de Imagenes: Las figuras tendran unas dimensiones maximas de 10 x 10 cm con una calidad minima de 8 Megapixeles.
+
+===============================================================================
+4. ESTRUCTURA CAPITULAR OBLIGATORIA (INDICE INSTITUCIONAL)
+===============================================================================
+Los encabezados principales (Capitulos) se escriben centrados, en mayusculas, con negritas, utilizando la palabra CAPITULO seguida del numero romano correspondiente, al inicio de una pagina nueva y sin punto final. Los subtitulos de segundo y tercer orden van alineados a la izquierda, en negritas, con la primera letra en mayuscula y sin punto final.
+
+El documento final debe seguir al pie de la letra el siguiente esquema jerarquico:
+
+I. ASPECTOS GENERALES
+   A. Portada (Con los requisitos oficiales asignados)
+   B. Indice de contenido (Correspondencia exacta con la numeracion interna)
+   C. Indice de tablas
+   D. Indice de figuras
+   E. Resumen ejecutivo / Abstract
+   F. Introduccion (Punto de inicio de la numeracion arabiga = Pagina 1)
+
+II. CAPITULO I PLANTEAMIENTO DEL PROBLEMA
+    A. Descripcion del problema
+    B. Pregunta de investigacion
+       a. Pregunta general (No debe responderse con un simple si o no)
+       b. Preguntas especificas
+    C. Proposito de la investigacion
+    D. Justificacion
+       a. Magnitud
+       b. Trascendencia
+    E. Viabilidad o factibilidad
+    F. Objeto de estudio
+    G. Hipotesis o supuesto
+    H. Variables o categorias de analisis
+       a. Variable independiente
+       b. Variable dependiente
+       c. Definicion de las variables
+          1. Definicion conceptual
+          2. Definicion operacional
+    I. Objetivos de estudio o investigacion
+       a. Objetivo general
+       b. Objetivos especificos
+    J. Tipo de investigacion
+       a. Enfoque
+       b. Alcance
+       c. Orientacion
+
+III. CAPITULO II MARCO TEORICO
+     A. Antecedentes
+     B. Bases teoricas
+     C. Marco conceptual
+     D. Marco normativo (Normativa aeronautica, legal y de seguridad aplicable)
+     * NOTA: Este marco debe estar construido con los antecedentes y teorias en que se fundamenta el diseno del cohete.
+
+IV. CAPITULO III MARCO METODOLOGICO
+    A. Introduccion
+    B. Escenario de la investigacion
+    C. Diseno de la investigacion
+    D. Tecnicas e instrumentos de recoleccion de datos
+    E. Poblacion (Si aplica al desarrollo o simulacion)
+    F. Muestra (Si aplica)
+    G. Cuerpo principal (Ingenieria de detalle, desarrollo del hardware, modelado y simulaciones mecanicas/aerodinamicas)
+
+V. CAPITULO IV RESULTADOS
+   A. Presentación y analisis de resultados (Corroboracion de resultados experimentales o de simulacion analitica)
+   * NOTA: El analisis debe dar respuesta directa a las preguntas de investigacion y demostrar el cumplimiento de los objetivos.
+
+VI. CONCLUSIONES, RECOMENDACIONES Y SOLUCIONES
+    - Correspondencia directa entre la investigacion y el desarrollo elaborado.
+    - Las conclusiones deben derivar del analisis critico de la informacion recolectada.
+    - Las recomendaciones deben ser propuestas innovadoras, viables y de utilidad practica para el problema planteado.
+    - Se deben exponer ideas propias fundamentadas en el analisis critico realizado a otros autores.
+
+VII. ANEXOS (Emplear las cuartillas necesarias segun criterio del autor, no cuentan para las 35 minimas)
+
+VIII. FUENTES DE CONSULTA (Correspondencia estricta entre las referencias listadas y las citas en el texto bajo formato APA 7)
+
+IX. CRONOGRAMA
+

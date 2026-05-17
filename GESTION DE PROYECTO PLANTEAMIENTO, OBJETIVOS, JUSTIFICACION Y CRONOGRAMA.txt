@@ -1,0 +1,65 @@
+===============================================================================
+GESTION DE PROYECTO: PLANTEAMIENTO, OBJETIVOS, JUSTIFICACION Y CRONOGRAMA
+Proyecto: Trinity / Mision Meteorum (Vehiculo T-03)
+Documento de Referencia: Marco administrativo y de gestion para el RPI.
+===============================================================================
+
+===============================================================================
+1. CAPITULO I: MARCO INTRODUCTORIO Y PLANTEAMIENTO DEL PROBLEMA
+===============================================================================
+
+1.1. Descripcion del Problema
+El desarrollo de vehiculos lanzadores experimentales multi-etapa propulsados por combustible solido se enfrenta a severas restricciones de estabilidad aerodinamica durante su ascenso, particularmente al cruzar el regimen transonico (Mach 0.8 a 1.2). En este umbral, el desplazamiento abrupto del centro de presion (CP) altera el margen estatico del cohete, comprometiendo la linealidad de la trayectoria. Tradicionalmente, los sistemas amortiguan esta inestabilidad sobredimensionando las aletas traseras pasivas; sin embargo, esto incrementa el arrastre aerodinamico total y penaliza el apogeo util. La integracion de un sistema de control activo canard en lazo cerrado permite corregir de forma dinamica las perturbaciones angulares en tiempo real, manteniendo la orientacion ideal del vector con un margen estatico pasivo marginal (0.178 calibres). No obstante, esto introduce la necesidad de coordinar de manera infalible la avionica digital de la etapa superior con mecanismos de separacion neumatico-pirotecnicos e interfaces electronicas de respaldo analogo en la primera etapa, evitando la perdida total de control y el colapso estructural por acoplamiento asimetrico.
+
+1.2. Pregunta de Investigacion General
+¿Es viable garantizar la estabilidad aerodinamica activa de un vehiculo lanzador experimental de combustible solido mediante un sistema de actuacion canard en lazo cerrado operando en condiciones criticas de regimen transonico?
+
+1.3. Preguntas de Investigacion Especificas
+- ¿De que manera influye la variacion de la presion dinamica y el numero de Mach en los limites de saturacion mecanica y deflexion maxima de las aletas de control canard?
+- ¿Es posible asegurar la recuperacion autonoma de una etapa propulsiva descartada mediante el uso de logica secuencial analoga una vez interrumpido el vinculo electrico con la computadora de vuelo principal?
+- ¿Que grado de correlacion y precision matematica existe entre los modelos analiticos de seis grados de libertad (6-DOF) y los datos de telemetria simulados para validar la autoridad de control del sistema de aletas?
+
+1.4. Justificacion de la Investigacion
+El diseno, simulacion e integracion del subsistema de control aerodinamico activo y los mecanismos de eyeccion para el vehiculo T-03 se fundamenta en criterios cientificos y operativos de alta trascendencia para el desarrollo tecnologico aeroespacial universitario:
+
+- Optimizacion Energetica y Apogeo: La estabilizacion activa contrarresta de forma milimetrica las oscilaciones parasitas de cabeceo y guinada inducidas por imperfecciones en el quemado del motor o turbulencia ambiental. Al estabilizar el vector, se minimiza el arrastre aerodinamico inducido por desalineacion (trim drag), optimizando la energia cinetica transferida para aproximarse al apogeo maximo calculado de 3291 m AGL en la segunda etapa.
+- Mitigacion de la Dispersion en el Descenso: Al corregir dinamicamente la actitud del cohete frente a perturbaciones de viento transversal (crosswind), se asegura una trayectoria vertical controlada. Esto reduce de forma drastica el radio de la elipse de impacto en tierra de ambas etapas, confinando el area de busqueda y optimizando la logica de rescate.
+- Preservacion e Integridad de la Carga Util: Ciertos modulos de instrumentacion experimental, sensores opticos abordo o sistemas de grabacion (RunCam) requieren un entorno libre de tasas de alabeo (roll rate) extremas para evitar la saturacion de datos. El lazo cerrado mitiga la rotacion longitudinal, garantizando la estabilidad de la plataforma experimental de la mision Meteorum.
+
+===============================================================================
+2. OBJETIVOS DE LA INVESTIGACION
+===============================================================================
+
+2.1. Objetivo General
+Garantizar el cumplimiento estricto del perfil de vuelo nominal, la estabilidad de actitud y la secuencia cronologica de operacion del vehiculo lanzador experimental multi-etapa T-03 (Meteorum), mediante el diseno, simulacion computacional e integracion de un sistema de control activo canard y hardware de separacion autonoma.
+
+2.2. Objetivos Especificos
+- Validar la autoridad de control del algoritmo PID digital en la computadora Caronte V1 mediante simulaciones dinamicas de seis grados de libertad (6-DOF), contrastando los perfiles de respuesta con los datos de coeficientes de sustentacion extraidos por la API de SimScale.
+- Evaluar los limites de operacion mecanica del actuador canard, determinando la curva de atenuacion de deflexion maxima permitida en funcion de la velocidad del flujo para proteger la cadena cinematica (servos de 25 kg.cm y varillaje M3) contra el momento de charnela.
+- Consolidar un sistema de separacion por gases de escape (Hot-Staging) acoplado por friccion y gobernado por una PCB secuenciadora analoga independiente basada en temporizadores 555 (Off-Delay/On-Delay), que garantice la ignicion del segundo motor y el despliegue autonomo del paracaidas de la primera etapa tras la desconexion electrica masiva a los 10 segundos de vuelo.
+- Validar bajo simulacion local en computador el pipeline del sistema de vision artificial (SGPC), demostrando la persistencia del enganche (Locking) de objetivos aereos mediante YOLOv8n combinada con la prediccion cinematica del Filtro de Kalman ante oclusiones opticas.
+
+===============================================================================
+3. VIABILIDAD, FACTIBILIDAD Y GESTION DE RECURSOS
+===============================================================================
+La factibilidad de ejecucion y la viabilidad tecnica-financiera del vehiculo T-03 se articulan bajo los siguientes componentes estrategicos de gestion:
+
+- Sustentabilidad Economica y Alianzas: La adquisicion de materiales compuestos (fibra de carbono, resina epoxica), componentes electronicos de precision y hardware mecanico se solvento mediante la formulacion, defensa y aprobacion de propuestas de inversion tecnica presentadas ante fondos de ciencia publicos, especificamente en coordinacion con el Consejo de Ciencia y Tecnologia del Estado de Nayarit (COCYTEN), complementado con patrocinios privados corporativos gestionados por el grupo de ingenieria Orbital Dynamics.
+- Recursos Tecnologicos e Infraestructura: El diseno, simulacion, maquinado de alojamientos de rodamientos de PETG y ensamble de componentes se llevaron a cabo utilizando la infraestructura tecnologica de los laboratorios de la Universidad Marista de Guadalajara y el entorno de desarrollo y software propietario del equipo tecnico.
+
+===============================================================================
+4. CAPITULO IX: CRONOGRAMA DE ACTIVIDADES INSTITUCIONAL
+===============================================================================
+A continuacion se describe el desarrollo temporal, la distribucion de tareas y los hitos clave alcanzados a lo largo del ciclo de vida del proyecto integrador:
+
+Fase 1: Periodo Enero - Febrero (Gestion Semilla y Estado del Arte)
+- Actividades Administrativas: Formulacion de propuestas de financiamiento, establecimiento de vinculos estrategicos y busqueda de inversionistas nacionales y extranjeros para la adquisicion de componentes de alta potencia.
+- Actividades Tecnicas: Investigacion profunda de antecedentes historicos, lectura de literatura especializada en control activo por canards, revision de la documentacion de las APIs de SimScale y analisis del marco normativo federal de la aviacion civil (AFAC) y estandares internacionales de seguridad (Tripoli Rocketry Association).
+
+Fase 2: Periodo Marzo - Abril (Diseno de Detalle y Manufactura Avionica)
+- Actividades de Ingenieria: Modelado CAD tridimensional en SolidWorks de la base estructural de 111 mm y el sistema de doble rodamiento concetrico para las aletas. Programacion del firmware de la computadora Caronte V1 en C++ y diseno de los diagramas esquematicos de la PCB del secuenciador analogo 555. Procesamiento masivo de datos geometricos en PlyPlanner y ejecucion de barridos parametricos en SimSweep.
+- Actividades de Manufactura: Compra de consumibles, tornilleria, servos y rodamientos radiales. Se completo satisfactoriamente la manufactura, soldado, ruteo y validacion de continuidad superficial en banco de la electronica de control y potencia (canales pirotecnicos MOSFET IRLB8721PBF).
+
+Fase 3: Periodo Mayo (Manufactura Mecanica, Validacion Cruzada e Imprevistos)
+- Actividades de Manufactura Mecanica: Inicio del maquinado del modulo de control e impresion FFF de la carcasa bipartita en PETG. Adquisicion de precursores quimicos para la formulacion del propelente solido del motor.
+- Hito de Contingencia e Inyeccion de Seguridad: Debido a regulaciones imprevistas de seguridad interna en los talleres de la universidad que restringieron temporalmente los ensayos estaticos con sustancias energeticas, la manufactura fisica del motor se congelo en una etapa intermedia, consolidando unicamente de manera exitosa la infusion del recubrimiento compuesto interno (liner) de fibra de carbono para la camara de combustion. Las fases de fundicion y validacion fisica de la tobera Rao fueron reprogramadas tecnicamente como trabajo futuro. El equipo reoriento la estrategia de validacion hacia metodos computacionales avanzados, cruzando con exito los datos de telemetria analitica del Trinity 6-DOF Simulator con los perfiles superficiales de AeroSim Analyzer para avalar la viabilidad del vuelo.

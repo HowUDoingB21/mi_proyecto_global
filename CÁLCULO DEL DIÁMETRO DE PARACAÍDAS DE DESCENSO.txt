@@ -1,0 +1,154 @@
+===============================================================================
+MEMORANDUM TÉCNICO: CÁLCULO DEL DIÁMETRO DE PARACAÍDAS DE DESCENSO
+===============================================================================
+
+Este documento detalla el procedimiento físico y matemático para determinar el 
+diámetro requerido de un paracaídas circular para mantener una velocidad de 
+descenso constante (velocidad terminal) de 10 m/s, evaluando dos configuraciones 
+de masa distintas: 4787 gramos (segunda etapa) y 4810 gramos (primera etapa).
+
+-------------------------------------------------------------------------------
+1. PRINCIPIOS FÍSICOS Y ECUACIÓN FUNDAMENTAL
+-------------------------------------------------------------------------------
+Cuando un objeto cae y el paracaídas se despliega totalmente, alcanza una 
+velocidad constante denominada "velocidad terminal". En este punto de equilibrio 
+dinámico, la fuerza de atracción gravitatoria (Peso, W) es exactamente igual y 
+opuesta a la fuerza de resistencia aerodinámica (Arrastre, Fd).
+
+Ecuación de equilibrio:
+W = Fd
+
+Donde el Peso (W) se define como:
+W = m * g
+
+Y la Fuerza de Arrastre (Fd) se define por la ecuación aerodinámica clásica:
+Fd = 0.5 * rho * (v^2) * Cd * A
+
+Donde:
+- m   = Masa del vehículo/objeto (en kg)
+- g   = Aceleración de la gravedad (9.81 m/s^2)
+- rho = Densidad del aire (asumida a nivel del mar: 1.225 kg/m^3)
+- v   = Velocidad de descenso objetivo (10 m/s)
+- Cd  = Coeficiente de arrastre del paracaídas (depende de la geometría)
+- A   = Área superficial efectiva del paracaídas (m^2)
+
+-------------------------------------------------------------------------------
+2. CONFIGURACIÓN DE VARIABLES Y CONSTANTES
+-------------------------------------------------------------------------------
+Para el desarrollo de estos cálculos se establecen los siguientes valores:
+
+Constantes del entorno y operación:
+- g   = 9.81 m/s^2
+- rho = 1.225 kg/m^3 (Atmósfera estándar a nivel del mar, ISA)
+- v   = 10.0 m/s
+
+Consideración del Coeficiente de Arrastre (Cd):
+El valor de Cd varía según la forma geométrica del paracaídas. Para ofrecer un 
+cálculo versátil y aplicable a escenarios reales de cohetería experimental o 
+UAVs, se evaluarán dos de las geometrías más comunes:
+  A) Paracaídas Hemisférico (Forma de cúpula eficiente): Cd = 1.50
+  B) Paracaídas Plano Circular (Parasheet plano): Cd = 0.75
+
+Casos de Masa en Estudio:
+- Caso 1 (m1): 4787 g = 4.787 kg
+- Caso 2 (m2): 4810 g = 4.810 kg
+
+-------------------------------------------------------------------------------
+3. DEDUCCIÓN DE LA FÓRMULA DEL DIÁMETRO
+-------------------------------------------------------------------------------
+Sustituyendo el área de un círculo (A = (pi * D^2) / 4) en la ecuación de 
+equilibrio, podemos aislar el Diámetro (D):
+
+m * g = 0.5 * rho * (v^2) * Cd * [ (pi * D^2) / 4 ]
+
+Multiplicando los términos constantes del segundo miembro:
+m * g = (1/8) * pi * rho * (v^2) * Cd * (D^2)
+
+Despejando el término D^2:
+D^2 = (8 * m * g) / (pi * rho * (v^2) * Cd)
+
+Aplicando raíz cuadrada obtenemos la ecuación general de diseño:
+D = sqrt( (8 * m * g) / (pi * rho * (v^2) * Cd) )
+
+-------------------------------------------------------------------------------
+4. DESARROLLO DE LOS CÁLCULOS PASO A PASO
+-------------------------------------------------------------------------------
+
+Denominador común base (independiente de la masa):
+Para simplificar los cálculos, resolvemos primero la porción del denominador 
+asociada al flujo y la velocidad:
+Denom_base = pi * rho * v^2
+Denom_base = 3.14159265 * 1.225 kg/m^3 * (10 m/s)^2
+Denom_base = 3.14159265 * 1.225 * 100
+Denom_base = 384.8451
+
+===============================================================================
+CONFIGURACIÓN A: PARACAÍDAS HEMISFÉRICO (Cd = 1.50)
+===============================================================================
+Denominador Total (A) = Denom_base * Cd = 384.8451 * 1.50 = 577.2676
+
+--------------------------------------------------
+Caso 1: Masa = 4.787 kg (4787g)
+--------------------------------------------------
+1) Cálculo del Peso (W1):
+   W1 = 4.787 kg * 9.81 m/s^2 = 46.9605 N
+
+2) Cálculo del numerador (8 * W1):
+   Num1 = 8 * 46.9605 = 375.6838
+
+3) Aplicación de la fórmula del diámetro (D1):
+   D1 = sqrt( 375.6838 / 577.2676 )
+   D1 = sqrt( 0.650796 )
+   D1 = 0.8067 metros = 80.67 cm
+
+--------------------------------------------------
+Caso 2: Masa = 4.810 kg (4810g)
+--------------------------------------------------
+1) Cálculo del Peso (W2):
+   W2 = 4.810 kg * 9.81 m/s^2 = 47.1861 N
+
+2) Cálculo del numerador (8 * W2):
+   Num2 = 8 * 47.1861 = 377.4888
+
+3) Aplicación de la fórmula del diámetro (D2):
+   D2 = sqrt( 377.4888 / 577.2676 )
+   D2 = sqrt( 0.653923 )
+   D2 = 0.8086 metros = 80.87 cm
+
+===============================================================================
+CONFIGURACIÓN B: PARACAÍDAS PLANO CIRCULAR (Cd = 0.75)
+===============================================================================
+Denominador Total (B) = Denom_base * Cd = 384.8451 * 0.75 = 288.6338
+
+--------------------------------------------------
+Caso 1: Masa = 4.787 kg (4787g)
+--------------------------------------------------
+1) Aplicación de la fórmula del diámetro (D1_plano):
+   D1_plano = sqrt( 375.6838 / 288.6338 )
+   D1_plano = sqrt( 1.301593 )
+   D1_plano = 1.1409 metros = 114.09 cm
+
+--------------------------------------------------
+Caso 2: Masa = 4.810 kg (4810g)
+--------------------------------------------------
+1) Aplicación de la fórmula del diámetro (D2_plano):
+   D2_plano = sqrt( 377.4888 / 288.6338 )
+   D2_plano = sqrt( 1.307847 )
+   D2_plano = 1.1436 metros = 114.36 cm
+
+--------------------------------------------------
+5. RESUMEN DE RESULTADOS (TABLA DE DISEÑO)
+--------------------------------------------------
+
++-------------------+----------------+------------------+------------------+
+| Tipo Paracaídas   | Coef. Cd       | Masa: 4787 g     | Masa: 4810 g     |
++-------------------+----------------+------------------+------------------+
+| Hemisférico       | Cd = 1.50      | D = 80.67 cm     | D = 80.87 cm     |
+| Plano Circular    | Cd = 0.75      | D = 114.09 cm    | D = 114.36 cm    |
++-------------------+----------------+------------------+------------------+
+* Velocidad de descenso objetivo fija: 10 m/s.
+
+
+===============================================================================
+FIN DEL DOCUMENTO
+===============================================================================
